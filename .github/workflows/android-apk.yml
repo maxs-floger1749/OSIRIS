@@ -1,0 +1,62 @@
+name: Build OSIRIS Android APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      server_url:
+        description: 'HTTPS URL вашего сервера OSIRIS'
+        required: true
+        default: 'https://osirisai.live'
+  push:
+    branches: [master]
+    paths:
+      - 'src/**'
+      - 'public/manifest.json'
+      - 'public/icon-*.png'
+      - 'capacitor.config.ts'
+      - '.github/workflows/android-apk.yml'
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Install dependencies & Capacitor
+        run: |
+          npm ci
+          npm install --no-save @capacitor/core @capacitor/cli @capacitor/android
+
+      - name: Initialize Android project & sync icons
+        env:
+          OSIRIS_MOBILE_SERVER_URL: ${{ github.event.inputs.server_url || 'https://osirisai.live' }}
+        run: |
+          mkdir -p out
+          cp public/manifest.json out/manifest.json 2>/dev/null || true
+          cp public/osiris-logo.jpg out/osiris-logo.jpg 2>/dev/null || true
+          cp public/icon-192.png out/icon-192.png 2>/dev/null || true
+          cp public/icon-512.png out/icon-512.png 2>/dev/null || true
+          if [ ! -d android ]; then npx cap add android; fi
+          npx cap sync android
+
+      - name: Build Debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: osiris-android-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk

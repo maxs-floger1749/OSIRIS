@@ -4,7 +4,7 @@ const nextConfig: NextConfig = {
   turbopack: {
     rules: {
       'maplibre-gl.mjs': {
-        loaders: [`${__dirname}/tools/maplibre-url-loader.cjs`],
+        loaders: [`${process.cwd()}/tools/maplibre-url-loader.cjs`],
         as: '*.js',
       },
     },

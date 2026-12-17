@@ -1,0 +1,35 @@
+services:
+  osiris-db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: osiris
+      POSTGRES_USER: osiris
+      POSTGRES_PASSWORD: ${OSIRIS_DB_PASSWORD:?Set OSIRIS_DB_PASSWORD in .env}
+    volumes:
+      - osiris_pgdata:/var/lib/postgresql/data
+      - ./db/migrations:/docker-entrypoint-initdb.d:ro
+    networks:
+      - osiris-internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U osiris -d osiris"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  osiris-redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${OSIRIS_REDIS_PASSWORD:?Set OSIRIS_REDIS_PASSWORD in .env}"]
+    volumes:
+      - osiris_redis:/data
+    networks:
+      - osiris-internal
+
+volumes:
+  osiris_pgdata:
+  osiris_redis:
+
+networks:
+  osiris-internal:
+    internal: true

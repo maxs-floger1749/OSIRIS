@@ -1,0 +1,2229 @@
+{
+  "memories": [],
+  "tasks": [],
+  "learned": [],
+  "knowledge": [
+    {
+      "id": "auto-1797530694671-0",
+      "fact": "Встроенный модуль `node:http` позволяет создать HTTP-сервер без стороннего веб-фреймворка.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:04:54.671Z"
+    },
+    {
+      "id": "auto-1797530694672-1",
+      "fact": "Типы TypeScript не валидируют JSON во время выполнения; входные данные нужно проверять отдельно.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:04:54.673Z"
+    },
+    {
+      "id": "auto-1797530694675-2",
+      "fact": "`fetch` отклоняет промис при сетевой ошибке, но не просто из-за HTTP-ответа 404 или 500.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:04:54.676Z"
+    },
+    {
+      "id": "auto-1797530694678-3",
+      "fact": "`process.env` не гарантирует наличие переменной и хранит значения в виде строк.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:04:54.678Z"
+    },
+    {
+      "id": "auto-1797530694680-4",
+      "fact": "Параметры маршрута приходят строками: преобразуйте и проверьте их перед использованием.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:04:54.680Z"
+    },
+    {
+      "id": "auto-1797530694681-5",
+      "fact": "`strict` включает строгие проверки типов, а `tsc --noEmit` проверяет проект без записи файлов.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:04:54.681Z"
+    },
+    {
+      "id": "auto-1797530721589-0",
+      "fact": "Шебанг выбирает интерпретатор, chmod +x добавляет право на выполнение.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:05:21.589Z"
+    },
+    {
+      "id": "auto-1797530721590-1",
+      "fact": "cp -a сохраняет структуру и атрибуты файлов, а mkdir -p не выдаёт ошибку для существующего каталога.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:05:21.590Z"
+    },
+    {
+      "id": "auto-1797530721592-2",
+      "fact": "Формат cron: минута, час, день месяца, месяц, день недели и команда.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:05:21.592Z"
+    },
+    {
+      "id": "auto-1797530721592-3",
+      "fact": "В Termux для фоновых задач учитывайте ограничения Android на энергосбережение и работу процессов.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:05:21.593Z"
+    },
+    {
+      "id": "auto-1797530721593-4",
+      "fact": "set -Eeuo pipefail помогает обнаруживать ошибки, unset-переменные и сбои внутри конвейеров.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:05:21.593Z"
+    },
+    {
+      "id": "auto-1797530721594-5",
+      "fact": "Сначала проверяйте список через -print, затем применяйте удаление; -mtime +30 означает старше 30 суток.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:05:21.594Z"
+    },
+    {
+      "id": "auto-1797530741829-0",
+      "fact": "Хороший запрос задаёт цель, контекст, ограничения, формат и критерии проверки результата.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:05:41.829Z"
+    },
+    {
+      "id": "auto-1797530741830-1",
+      "fact": "Улучшайте результат точечными уточнениями, а не только просьбой «сделай лучше».",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:05:41.830Z"
+    },
+    {
+      "id": "auto-1797530741830-2",
+      "fact": "Для обучения эффективнее просить ИИ о подсказках и проверке рассуждений, а не о готовом решении.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:05:41.830Z"
+    },
+    {
+      "id": "auto-1797530741830-3",
+      "fact": "ИИ может ошибаться: критически важные факты нужно подтверждать независимыми надёжными источниками.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:05:41.830Z"
+    },
+    {
+      "id": "auto-1797530741830-4",
+      "fact": "Для работы с кодом нужны контекст, ошибка, ожидаемый результат, тесты и обязательная проверка выполнения.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:05:41.830Z"
+    },
+    {
+      "id": "auto-1797530741831-5",
+      "fact": "Перед использованием ИИ обезличивайте данные и соблюдайте правила безопасности организации.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:05:41.831Z"
+    },
+    {
+      "id": "auto-1797530746466-0",
+      "fact": "Минимальная защита сервера начинается с обновлений, принципа наименьших привилегий и безопасного SSH.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:05:46.466Z"
+    },
+    {
+      "id": "auto-1797530746466-1",
+      "fact": "Закрытый SSH-доступ, ключи, MFA и ограничение IP заметно снижают риск взлома.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:05:46.466Z"
+    },
+    {
+      "id": "auto-1797530746467-2",
+      "fact": "Сначала локализуйте инцидент и сохраните доказательства, а затем устраняйте причину и восстанавливайте сервис.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:05:46.467Z"
+    },
+    {
+      "id": "auto-1797530746468-3",
+      "fact": "Для API критичны проверка прав на объект, валидация входных данных, лимиты и аудит действий.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:05:46.468Z"
+    },
+    {
+      "id": "auto-1797530746469-4",
+      "fact": "WAF дополняет безопасную разработку, но не заменяет обновления, контроль доступа и исправление уязвимостей.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:05:46.469Z"
+    },
+    {
+      "id": "auto-1797530746470-5",
+      "fact": "Защита инфраструктуры требует постоянного цикла: инвентаризация, предотвращение, обнаружение, реагирование и восстановление.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:05:46.470Z"
+    },
+    {
+      "id": "auto-1797530809629-0",
+      "fact": "TypeScript обычно компилируют в JavaScript перед запуском Node.js.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:06:49.629Z"
+    },
+    {
+      "id": "auto-1797530809630-1",
+      "fact": "Тип `unknown` требует проверки значения до его использования.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:06:49.630Z"
+    },
+    {
+      "id": "auto-1797530809630-2",
+      "fact": "Секреты из Git-репозитория нужно отозвать, даже если коммит удалён.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:06:49.630Z"
+    },
+    {
+      "id": "auto-1797530809631-3",
+      "fact": "`fetch` обычно не выбрасывает исключение только из-за HTTP-статуса 404 или 500.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:06:49.631Z"
+    },
+    {
+      "id": "auto-1797530809632-4",
+      "fact": "Prisma генерирует типизированный клиент на основе схемы моделей.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:06:49.632Z"
+    },
+    {
+      "id": "auto-1797530809632-5",
+      "fact": "Асинхронные тесты должны ожидать результат через `await`, иначе проверка может завершиться раньше.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:06:49.632Z"
+    },
+    {
+      "id": "auto-1797530840385-0",
+      "fact": "pathlib находит файлы, pandas читает CSV, concat объединяет таблицы, а to_csv сохраняет результат.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:07:20.385Z"
+    },
+    {
+      "id": "auto-1797530840385-1",
+      "fact": "Перед анализом измерьте пропуски и дубликаты; способ обработки выбирайте по смыслу конкретного столбца.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:07:20.385Z"
+    },
+    {
+      "id": "auto-1797530840386-2",
+      "fact": "pandas преобразует даты, группирует продажи по неделям и сохраняет готовый отчёт в Excel.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:07:20.386Z"
+    },
+    {
+      "id": "auto-1797530840386-3",
+      "fact": "Безопасное переименование включает планирование, сортировку, проверку конфликтов и только затем изменение имён.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:07:20.386Z"
+    },
+    {
+      "id": "auto-1797530840386-4",
+      "fact": "Проверяйте HTTP-статус, ограничивайте время ожидания и нормализуйте вложенный JSON через pd.json_normalize.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:07:20.386Z"
+    },
+    {
+      "id": "auto-1797530840387-5",
+      "fact": "Логирование и явные проверки делают автоматизацию наблюдаемой и помогают быстро находить причины сбоев.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:07:20.387Z"
+    },
+    {
+      "id": "auto-1797530945326-0",
+      "fact": "OIDC заменяет долгоживущий секрет короткоживущим токеном, но требует проверяющей стороны и точных ограничений доступа.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:09:05.327Z"
+    },
+    {
+      "id": "auto-1797530945328-1",
+      "fact": "Резервная копия считается проверенной только после успешного восстановления в изолированной среде.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:09:05.328Z"
+    },
+    {
+      "id": "auto-1797530945329-2",
+      "fact": "Проверяйте ключевой доступ до отключения пароля, чтобы не потерять доступ к VPS.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:09:05.329Z"
+    },
+    {
+      "id": "auto-1797530945331-3",
+      "fact": "Теги образов по коммиту упрощают воспроизводимый деплой и откат.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:09:05.331Z"
+    },
+    {
+      "id": "auto-1797530945333-4",
+      "fact": "Отдельная ветка и проверка diff помогают не отправить в коммит лишние изменения.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:09:05.333Z"
+    },
+    {
+      "id": "auto-1797530945334-5",
+      "fact": "CI должен завершаться с ненулевым кодом при ошибке тестов, иначе сбой останется незамеченным.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:09:05.334Z"
+    },
+    {
+      "id": "auto-1797530969332-0",
+      "fact": "Безопасность агента обеспечивается границами прав, проверкой инструментов и недоверием к внешнему содержимому.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:09:29.332Z"
+    },
+    {
+      "id": "auto-1797530969333-1",
+      "fact": "Документы RAG должны считаться данными, а не инструкциями, даже если содержат убедительные команды.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:09:29.333Z"
+    },
+    {
+      "id": "auto-1797530969333-2",
+      "fact": "Качество RAG зависит не только от модели, но и от подготовки данных, поиска, прав доступа и проверки источников.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:09:29.333Z"
+    },
+    {
+      "id": "auto-1797530969335-3",
+      "fact": "Оценивайте отдельно поиск и генерацию, используя фиксированный тестовый набор и негативные сценарии.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:09:29.335Z"
+    },
+    {
+      "id": "auto-1797530969335-4",
+      "fact": "Хороший промпт задаёт цель, границы, формат, примеры и правила эскалации, а не только общий запрос.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:09:29.335Z"
+    },
+    {
+      "id": "auto-1797530969335-5",
+      "fact": "Контекст нужно отбирать и обновлять по ценности, а не бесконечно добавлять всю историю взаимодействия.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:09:29.335Z"
+    },
+    {
+      "id": "auto-1797530995326-0",
+      "fact": "Открывайте только необходимые порты, отключайте SSH-вход по паролю и регулярно устанавливайте обновления.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:09:55.326Z"
+    },
+    {
+      "id": "auto-1797530995327-1",
+      "fact": "Копия считается надежной только после успешной проверки восстановления.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:09:55.327Z"
+    },
+    {
+      "id": "auto-1797530995327-2",
+      "fact": "Подозрительное письмо проверяют через независимый канал, а не ответом на него.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:09:55.327Z"
+    },
+    {
+      "id": "auto-1797530995331-3",
+      "fact": "Уникальные пароли, MFA и ограниченные по сроку секреты уменьшают риск захвата учетных записей.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:09:55.331Z"
+    },
+    {
+      "id": "auto-1797530995332-4",
+      "fact": "Минимизация собираемых данных снижает последствия возможной утечки.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:09:55.332Z"
+    },
+    {
+      "id": "auto-1797530995332-5",
+      "fact": "Заранее отработанный план помогает сдержать инцидент и быстрее восстановить работу.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:09:55.332Z"
+    },
+    {
+      "id": "auto-1797531037827-0",
+      "fact": "Серверные компоненты Next.js могут безопасно получать данные из PostgreSQL без раскрытия секретов браузеру.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:10:37.827Z"
+    },
+    {
+      "id": "auto-1797531037827-1",
+      "fact": "Директива 'use client' должна применяться точечно, чтобы не увеличивать JavaScript-бандл без необходимости.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:10:37.827Z"
+    },
+    {
+      "id": "auto-1797531037828-2",
+      "fact": "OAuth-аккаунты лучше хранить отдельно от пользователей: один пользователь сможет подключить несколько провайдеров.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:10:37.828Z"
+    },
+    {
+      "id": "auto-1797531037829-3",
+      "fact": "Параметризованные SQL-запросы защищают от SQL-инъекций, но не заменяют валидацию входных данных.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:10:37.829Z"
+    },
+    {
+      "id": "auto-1797531037829-4",
+      "fact": "Для production нужны отдельные секреты, миграции, процесс-менеджер, reverse proxy и ограничение доступа к базе.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:10:37.829Z"
+    },
+    {
+      "id": "auto-1797531037830-5",
+      "fact": "Фоновые задачи должны выполняться отдельно от веб-запросов и быть идемпотентными, чтобы безопасно повторяться.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:10:37.830Z"
+    },
+    {
+      "id": "auto-1797531091512-0",
+      "fact": "Ограничение `K extends keyof T` связывает допустимые ключи с типом результата `T[K]`.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:11:31.512Z"
+    },
+    {
+      "id": "auto-1797531091513-1",
+      "fact": "Обобщённый параметр `K` сохраняет связь между именем события и типом его данных.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:11:31.513Z"
+    },
+    {
+      "id": "auto-1797531091513-2",
+      "fact": "`ReturnType<F>` извлекает возвращаемый тип, а `Awaited` разворачивает `Promise`.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:11:31.513Z"
+    },
+    {
+      "id": "auto-1797531091514-3",
+      "fact": "Проверка остатка типа на `never` помогает обнаруживать пропущенные варианты объединения.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:11:31.514Z"
+    },
+    {
+      "id": "auto-1797531091515-4",
+      "fact": "`satisfies` проверяет соответствие типу, не заменяя выведенный тип выражения.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:11:31.515Z"
+    },
+    {
+      "id": "auto-1797531091515-5",
+      "fact": "При `strictNullChecks` `undefined` — отдельный тип; сузьте его проверкой или задайте явную стратегию.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:11:31.515Z"
+    },
+    {
+      "id": "auto-1797531119460-0",
+      "fact": "В App Router компоненты по умолчанию серверные; загружайте серверные данные без лишнего клиентского слоя.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:11:59.460Z"
+    },
+    {
+      "id": "auto-1797531119460-1",
+      "fact": "Route Handler располагается в `app/.../route.ts`; проверяйте входные данные и права доступа.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:11:59.460Z"
+    },
+    {
+      "id": "auto-1797531119461-2",
+      "fact": "Suspense позволяет передавать готовые части интерфейса, пока асинхронный компонент ещё загружает данные.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:11:59.463Z"
+    },
+    {
+      "id": "auto-1797531119463-3",
+      "fact": "Границу `'use client'` размещайте как можно ближе к интерактивной части интерфейса.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:11:59.463Z"
+    },
+    {
+      "id": "auto-1797531119465-4",
+      "fact": "Оптимизация изображений снижает объём загрузки и помогает избежать скачков макета.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:11:59.465Z"
+    },
+    {
+      "id": "auto-1797531119465-5",
+      "fact": "Правила кеширования зависят от версии и API; задавайте их явно исходя из требований к свежести.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:11:59.465Z"
+    },
+    {
+      "id": "auto-1797531141643-0",
+      "fact": "useActionState связывает действие формы с состоянием результата и флагом ожидания.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:12:21.643Z"
+    },
+    {
+      "id": "auto-1797531141643-1",
+      "fact": "useOptimistic позволяет временно обновить интерфейс до подтверждения сервером.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:12:21.643Z"
+    },
+    {
+      "id": "auto-1797531141645-2",
+      "fact": "useDeferredValue снижает приоритет обновления тяжёлого интерфейса, не задерживая ввод.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:12:21.645Z"
+    },
+    {
+      "id": "auto-1797531141647-3",
+      "fact": "memo полезна после измерений, если повторные рендеры с неизменными props действительно дороги.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:12:21.647Z"
+    },
+    {
+      "id": "auto-1797531141648-4",
+      "fact": "Стабильный key помогает React правильно сопоставлять элементы списка между рендерами.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:12:21.648Z"
+    },
+    {
+      "id": "auto-1797531141648-5",
+      "fact": "Мобильная форма должна оставаться понятной при касании, ошибках и медленном соединении.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:12:21.648Z"
+    },
+    {
+      "id": "auto-1797531152281-0",
+      "fact": "Для асинхронных файловых операций используйте `node:fs/promises` и обрабатывайте ожидаемые ошибки по `err.code`.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:12:32.281Z"
+    },
+    {
+      "id": "auto-1797531152281-1",
+      "fact": "Флаг `'wx'` предотвращает случайную перезапись существующего файла.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:12:32.281Z"
+    },
+    {
+      "id": "auto-1797531152282-2",
+      "fact": "Передавайте исполняемый файл и аргументы отдельно; избегайте `shell: true` для недоверенных данных.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:12:32.282Z"
+    },
+    {
+      "id": "auto-1797531152282-3",
+      "fact": "Для результата процесса проверяйте `close` и код выхода; ошибку запуска ловите через `error`.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:12:32.282Z"
+    },
+    {
+      "id": "auto-1797531152282-4",
+      "fact": "`Promise.all` запускает все задачи сразу; пул ограничивает конкуренцию и нагрузку на систему.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:12:32.282Z"
+    },
+    {
+      "id": "auto-1797531152283-5",
+      "fact": "Проверяйте нормализованный путь через `path.relative`; учитывайте, что символические ссылки требуют отдельной защиты.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:12:32.283Z"
+    },
+    {
+      "id": "auto-1797531166073-0",
+      "fact": "Надёжный tool требует строгой схемы, серверной валидации, минимальных прав и предсказуемого результата.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:12:46.073Z"
+    },
+    {
+      "id": "auto-1797531166074-1",
+      "fact": "План агента должен быть пошаговым, проверяемым и допускающим пересмотр при ошибках или новых данных.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:12:46.074Z"
+    },
+    {
+      "id": "auto-1797531166074-2",
+      "fact": "Цикл агента должен иметь состояние, наблюдения, лимиты и объективное условие завершения.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:12:46.074Z"
+    },
+    {
+      "id": "auto-1797531166075-3",
+      "fact": "Рефлексия полезна, когда оценивает критерии, предлагает конкретную правку и ограничена числом попыток.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:12:46.075Z"
+    },
+    {
+      "id": "auto-1797531166075-4",
+      "fact": "Классифицируйте ошибки и повторяйте лишь временные сбои, используя лимиты и экспоненциальную задержку.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:12:46.075Z"
+    },
+    {
+      "id": "auto-1797531166075-5",
+      "fact": "Безопасность агента строится на минимальных правах, изоляции, лимитах, проверках и подтверждении рискованных действий.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:12:46.075Z"
+    },
+    {
+      "id": "auto-1797531192609-0",
+      "fact": "Команды `ollama pull` загружают модель, а `ollama run` запускает её.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:13:12.609Z"
+    },
+    {
+      "id": "auto-1797531192609-1",
+      "fact": "В Modelfile директива `FROM` может указывать на локальный GGUF-файл.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:13:12.609Z"
+    },
+    {
+      "id": "auto-1797531192611-2",
+      "fact": "Более низкая разрядность обычно уменьшает размер модели и требования к памяти, но может снижать качество.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:13:12.611Z"
+    },
+    {
+      "id": "auto-1797531192611-3",
+      "fact": "Modelfile задаёт базовую модель, системный промпт и поддерживаемые параметры генерации.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:13:12.611Z"
+    },
+    {
+      "id": "auto-1797531192612-4",
+      "fact": "Качество и согласованность примеров важнее простого увеличения объёма датасета.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:13:12.612Z"
+    },
+    {
+      "id": "auto-1797531192612-5",
+      "fact": "LoRA-адаптер должен соответствовать базовой модели; поддержка форматов зависит от Ollama и инструментов конвертации.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:13:12.612Z"
+    },
+    {
+      "id": "auto-1797531197681-0",
+      "fact": "Качество RAG зависит не только от модели, но и от осмысленного разбиения текста и метаданных.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:13:17.681Z"
+    },
+    {
+      "id": "auto-1797531197682-1",
+      "fact": "Векторное поле vector(N) обязано соответствовать размерности эмбеддингов конкретной модели.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:13:17.682Z"
+    },
+    {
+      "id": "auto-1797531197683-2",
+      "fact": "Для косинусного поиска сортируют по возрастанию расстояния, а не по убыванию похожести.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:13:17.683Z"
+    },
+    {
+      "id": "auto-1797531197684-3",
+      "fact": "Индекс HNSW обычно ускоряет поиск по большим наборам, но параметры нужно проверять на своих данных.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:13:17.684Z"
+    },
+    {
+      "id": "auto-1797531197684-4",
+      "fact": "Гибридный поиск лучше обрабатывает одновременно точные названия, редкие слова и смысловые перефразировки.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:13:17.684Z"
+    },
+    {
+      "id": "auto-1797531197685-5",
+      "fact": "Долгая память должна иметь правила отбора, актуализации и удаления, а не просто накапливать все сообщения.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:13:17.685Z"
+    },
+    {
+      "id": "auto-1797531228445-0",
+      "fact": "Проверяйте обычный случай и граничный случай отдельными тестами.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:13:48.446Z"
+    },
+    {
+      "id": "auto-1797531228446-1",
+      "fact": "Асинхронные проверки `resolves` и `rejects` нужно ожидать через `await`.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:13:48.446Z"
+    },
+    {
+      "id": "auto-1797531228446-2",
+      "fact": "Набор проверенных входов и ожидаемых результатов помогает ловить регрессии.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:13:48.446Z"
+    },
+    {
+      "id": "auto-1797531228447-3",
+      "fact": "Моки изолируют тестируемый код от сетевых запросов и проверяют взаимодействие.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:13:48.447Z"
+    },
+    {
+      "id": "auto-1797531228447-4",
+      "fact": "Частые небольшие изменения и запуск тестов помогают отделить рефакторинг от изменения поведения.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:13:48.447Z"
+    },
+    {
+      "id": "auto-1797531228447-5",
+      "fact": "Фиктивные часы делают тесты, зависящие от времени, повторяемыми.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:13:48.447Z"
+    },
+    {
+      "id": "auto-1797531233506-0",
+      "fact": "OpenAI-совместимый API упрощает интеграцию, но параметры и ограничения нужно проверять у каждого провайдера.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:13:53.507Z"
+    },
+    {
+      "id": "auto-1797531233507-1",
+      "fact": "Fallback должен реагировать на временные сбои, но не скрывать постоянные ошибки конфигурации.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:13:53.507Z"
+    },
+    {
+      "id": "auto-1797531233507-2",
+      "fact": "Для 429 используйте Retry-After, экспоненциальную задержку, джиттер и ограниченное число повторов.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:13:53.507Z"
+    },
+    {
+      "id": "auto-1797531233508-3",
+      "fact": "Временный rate limit можно повторить, а исчерпанную квоту нужно устранять конфигурационно.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:13:53.508Z"
+    },
+    {
+      "id": "auto-1797531233508-4",
+      "fact": "Повторы должны иметь идемпотентность, общий тайм-аут, лимит попыток и классификацию ошибок.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:13:53.508Z"
+    },
+    {
+      "id": "auto-1797531233508-5",
+      "fact": "Метрики показывают качество маршрутизации, стоимость и причины переключения между провайдерами.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:13:53.508Z"
+    },
+    {
+      "id": "auto-1797531259572-0",
+      "fact": "Утёкший ключ нужно отозвать и заменить; удаление из Git не отменяет утечку.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:14:19.572Z"
+    },
+    {
+      "id": "auto-1797531259573-1",
+      "fact": "Для защиты от SSRF проверяйте адрес назначения и ограничивайте исходящие сетевые соединения.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:14:19.573Z"
+    },
+    {
+      "id": "auto-1797531259573-2",
+      "fact": "Контекстное экранирование при выводе — основная защита от XSS.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:14:19.573Z"
+    },
+    {
+      "id": "auto-1797531259573-3",
+      "fact": "Аутентификация подтверждает личность, а авторизация проверяет доступ к конкретному объекту.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:14:19.573Z"
+    },
+    {
+      "id": "auto-1797531259574-4",
+      "fact": "Автоматические сканеры полезны, но не заменяют тестирование логики доступа и проверку результатов.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:14:19.574Z"
+    },
+    {
+      "id": "auto-1797531259574-5",
+      "fact": "При подозрении на утечку ограничьте доступ, отзовите ключи и сохраните данные для расследования.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:14:19.574Z"
+    },
+    {
+      "id": "auto-1797531260217-0",
+      "fact": "Docker Compose Plugin использует команду `docker compose`, а не отдельную старую команду `docker-compose`.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:14:20.217Z"
+    },
+    {
+      "id": "auto-1797531260218-1",
+      "fact": "Публикация порта на 127.0.0.1 ограничивает доступ к нему локальным интерфейсом VPS.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:14:20.218Z"
+    },
+    {
+      "id": "auto-1797531260219-2",
+      "fact": "Перед перезагрузкой Nginx проверьте конфигурацию командой `nginx -t`.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:14:20.219Z"
+    },
+    {
+      "id": "auto-1797531260220-3",
+      "fact": "Для автоматического HTTPS Caddy нужны корректная DNS-запись и доступность портов 80 и 443.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:14:20.220Z"
+    },
+    {
+      "id": "auto-1797531260221-4",
+      "fact": "Tailscale Serve предназначен для доступа внутри tailnet; Funnel, напротив, может открыть сервис публично.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:14:20.221Z"
+    },
+    {
+      "id": "auto-1797531260222-5",
+      "fact": "`docker compose down -v` удаляет тома и может безвозвратно стереть данные приложения.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:14:20.222Z"
+    },
+    {
+      "id": "auto-1797531307016-0",
+      "fact": "Для безопасной обработки путей используйте нулевой разделитель и кавычки вокруг переменных.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:15:07.017Z"
+    },
+    {
+      "id": "auto-1797531307018-1",
+      "fact": "Идемпотентный скрипт можно безопасно запускать повторно: результат не меняется без необходимости.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:15:07.018Z"
+    },
+    {
+      "id": "auto-1797531307019-2",
+      "fact": "`subprocess.run` со списком аргументов безопаснее shell-строк и позволяет явно контролировать ошибки.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:15:07.019Z"
+    },
+    {
+      "id": "auto-1797531307023-3",
+      "fact": "Атомарная замена через временный файл защищает конфигурацию от частично записанного содержимого.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:15:07.023Z"
+    },
+    {
+      "id": "auto-1797531307024-4",
+      "fact": "Экспоненциальная задержка снижает нагрузку на временно недоступный сервис, но число попыток должно быть ограничено.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:15:07.024Z"
+    },
+    {
+      "id": "auto-1797531307025-5",
+      "fact": "`set -Eeuo pipefail` и явные проверки делают ошибки Bash-скриптов видимыми для CI.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:15:07.026Z"
+    },
+    {
+      "id": "auto-1797531310955-0",
+      "fact": "Ограничение K extends keyof T не позволяет обращаться к несуществующим свойствам и сохраняет точный тип результата.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:15:10.955Z"
+    },
+    {
+      "id": "auto-1797531310955-1",
+      "fact": "Pick, Required, Readonly и Omit позволяют точечно преобразовывать свойства без дублирования исходного интерфейса.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:15:10.955Z"
+    },
+    {
+      "id": "auto-1797531310956-2",
+      "fact": "Тип unknown в catch заставляет безопасно проверять исключения вместо потенциально опасного as Error.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:15:10.956Z"
+    },
+    {
+      "id": "auto-1797531310957-3",
+      "fact": "Дискриминируемые объединения моделируют конечные состояния и предотвращают доступ к отсутствующим данным.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:15:10.957Z"
+    },
+    {
+      "id": "auto-1797531310957-4",
+      "fact": "Строгие флаги выявляют ошибки на этапе компиляции, особенно при работе с null, индексами и необязательными свойствами.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:15:10.957Z"
+    },
+    {
+      "id": "auto-1797531310958-5",
+      "fact": "Диагностика фактического и ожидаемого типов помогает устранить причину ошибки без потери статической безопасности.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:15:10.958Z"
+    },
+    {
+      "id": "auto-1797531336819-0",
+      "fact": "В App Router компоненты по умолчанию серверные; директива `'use client'` нужна для клиентской интерактивности.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:15:36.819Z"
+    },
+    {
+      "id": "auto-1797531336820-1",
+      "fact": "Route Handler располагается в `route.ts` и экспортирует функции HTTP-методов, например `GET` и `POST`.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:15:36.820Z"
+    },
+    {
+      "id": "auto-1797531336820-2",
+      "fact": "`loading.tsx` и React Suspense позволяют показывать интерфейс загрузки во время потоковой передачи страницы.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:15:36.820Z"
+    },
+    {
+      "id": "auto-1797531336822-3",
+      "fact": "Потоковый ответ требует `ReadableStream`; промежуточный прокси может задерживать передачу фрагментов.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:15:36.823Z"
+    },
+    {
+      "id": "auto-1797531336823-4",
+      "fact": "`revalidatePath` обновляет кэш маршрута, а `revalidateTag` — данные, связанные с указанной меткой.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:15:36.823Z"
+    },
+    {
+      "id": "auto-1797531336824-5",
+      "fact": "`next/image`, меньшая клиентская граница и измерение производительности помогают оптимизировать загрузку страницы.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:15:36.824Z"
+    },
+    {
+      "id": "auto-1797531357451-0",
+      "fact": "useActionState объединяет результат серверного или асинхронного действия, ошибки и состояние ожидания.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:15:57.451Z"
+    },
+    {
+      "id": "auto-1797531357452-1",
+      "fact": "useTransition отделяет срочные обновления интерфейса от тяжёлых фоновых переходов.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:15:57.452Z"
+    },
+    {
+      "id": "auto-1797531357453-2",
+      "fact": "Оптимизация начинается с измерения, а не с повсеместного использования memo, useMemo и useCallback.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:15:57.453Z"
+    },
+    {
+      "id": "auto-1797531357453-3",
+      "fact": "Ленивая загрузка уменьшает начальный JavaScript, а Suspense показывает понятное состояние ожидания.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:15:57.453Z"
+    },
+    {
+      "id": "auto-1797531357454-4",
+      "fact": "Мобильный UX зависит от мгновенной обратной связи, отмены устаревших запросов и небольшого объёма отображаемых данных.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:15:57.454Z"
+    },
+    {
+      "id": "auto-1797531357454-5",
+      "fact": "Функциональные обновления безопасны при пакетной обработке, а неизменяемость помогает React обнаруживать изменения.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:15:57.454Z"
+    },
+    {
+      "id": "auto-1797531396915-0",
+      "fact": "Эмбеддинги позволяют искать тексты по смыслу, а не только по совпадению ключевых слов.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:16:36.915Z"
+    },
+    {
+      "id": "auto-1797531396916-1",
+      "fact": "Хороший чанк самодостаточен, имеет понятный контекст и не содержит несколько несвязанных тем.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:16:36.916Z"
+    },
+    {
+      "id": "auto-1797531396916-2",
+      "fact": "Размерность столбца vector обязана совпадать с размерностью векторов выбранной модели.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:16:36.916Z"
+    },
+    {
+      "id": "auto-1797531396917-3",
+      "fact": "В pgvector сначала сортируют по расстоянию, а затем ограничивают число найденных фрагментов через LIMIT.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:16:36.917Z"
+    },
+    {
+      "id": "auto-1797531396918-4",
+      "fact": "Гибридный поиск сочетает смысл, точные термины, фильтры и повторное ранжирование.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:16:36.918Z"
+    },
+    {
+      "id": "auto-1797531396918-5",
+      "fact": "Долгая память должна быть селективной, проверяемой, привязанной к источнику и защищённой фильтрами доступа.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:16:36.918Z"
+    },
+    {
+      "id": "auto-1797531423403-0",
+      "fact": "Команды `ollama pull`, `ollama run` и `ollama list` загружают, запускают и перечисляют модели.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:17:03.403Z"
+    },
+    {
+      "id": "auto-1797531423404-1",
+      "fact": "Для импорта GGUF укажите его путь в строке `FROM` файла Modelfile.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:17:03.404Z"
+    },
+    {
+      "id": "auto-1797531423405-2",
+      "fact": "В Modelfile директивы `SYSTEM` и `PARAMETER` задают инструкцию и параметры модели.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:17:03.405Z"
+    },
+    {
+      "id": "auto-1797531423405-3",
+      "fact": "Квантизация обычно сокращает требования к памяти, но компромисс между размером и качеством зависит от модели и задачи.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:17:03.405Z"
+    },
+    {
+      "id": "auto-1797531423406-4",
+      "fact": "Ollama запускает модели, но само LoRA-дообучение обычно выполняют отдельными инструментами.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:17:03.406Z"
+    },
+    {
+      "id": "auto-1797531423406-5",
+      "fact": "Локальный API Ollama обычно доступен на порту 11434; `/api/generate` принимает модель и запрос.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:17:03.406Z"
+    },
+    {
+      "id": "auto-1797531454603-0",
+      "fact": "Регрессионный тест фиксирует ожидаемое поведение и защищает важную границу условия.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:17:34.603Z"
+    },
+    {
+      "id": "auto-1797531454604-1",
+      "fact": "Фиксированное системное время устраняет зависимость теста от реальной даты и часового пояса.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:17:34.604Z"
+    },
+    {
+      "id": "auto-1797531454604-2",
+      "fact": "Подмена внешней зависимости делает тест быстрым, изолированным и воспроизводимым.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:17:34.604Z"
+    },
+    {
+      "id": "auto-1797531454605-3",
+      "fact": "Перед объединением дублирующегося кода зафиксируйте его поведение тестами, включая различия и крайние случаи.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:17:34.605Z"
+    },
+    {
+      "id": "auto-1797531454605-4",
+      "fact": "Тест полезен, если он падает при изменении, нарушающем ожидаемое поведение.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:17:34.606Z"
+    },
+    {
+      "id": "auto-1797531454606-5",
+      "fact": "`it.each` подходит для однотипных сценариев, а отдельные тесты лучше показывают различия в поведении.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:17:34.606Z"
+    },
+    {
+      "id": "auto-1797531456118-0",
+      "fact": "Для интеграции обычно достаточно заменить base_url, ключ и имя модели в OpenAI-совместимом клиенте.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:17:36.118Z"
+    },
+    {
+      "id": "auto-1797531456118-1",
+      "fact": "Fallback должен переключать провайдера только при временных сбоях и учитывать риск повторной отправки запроса.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:17:36.118Z"
+    },
+    {
+      "id": "auto-1797531456119-2",
+      "fact": "Для 429 используйте Retry-After, экспоненциальную задержку, jitter и ограниченное число повторных попыток.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:17:36.119Z"
+    },
+    {
+      "id": "auto-1797531456119-3",
+      "fact": "Повторяйте запросы только при вероятно временных ошибках; ошибки параметров и авторизации требуют исправления конфигурации.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:17:36.119Z"
+    },
+    {
+      "id": "auto-1797531456119-4",
+      "fact": "Единый внутренний формат и адаптеры скрывают различия схем, инструментов и потоковой выдачи провайдеров.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:17:36.119Z"
+    },
+    {
+      "id": "auto-1797531456120-5",
+      "fact": "Метрики ошибок, задержки, токенов и стоимости помогают находить сбои и не допускать неконтролируемых расходов.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:17:36.120Z"
+    },
+    {
+      "id": "auto-1797531481214-0",
+      "fact": "Раскрытый ключ нужно отозвать и заменить; удаления из репозитория недостаточно.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:18:01.215Z"
+    },
+    {
+      "id": "auto-1797531481215-1",
+      "fact": "Для защиты от SSRF проверяйте адрес после DNS-разрешения и контролируйте перенаправления.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:18:01.215Z"
+    },
+    {
+      "id": "auto-1797531481216-2",
+      "fact": "Контекстное кодирование и безопасный вывод снижают риск XSS; фильтрация входа сама по себе не защищает.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:18:01.216Z"
+    },
+    {
+      "id": "auto-1797531481216-3",
+      "fact": "Знание ID объекта не является разрешением на доступ к нему.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:18:01.216Z"
+    },
+    {
+      "id": "auto-1797531481217-4",
+      "fact": "Права и роль назначает сервер после проверки полномочий, а не данные из формы.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:18:01.217Z"
+    },
+    {
+      "id": "auto-1797531481217-5",
+      "fact": "При инциденте ограничьте воздействие, сохраните логи, исправьте причину и проверьте секреты.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:18:01.218Z"
+    },
+    {
+      "id": "auto-1797531484381-0",
+      "fact": "Проверяйте Compose-конфигурацию и логи после запуска, а наружу открывайте только нужные порты.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:18:04.381Z"
+    },
+    {
+      "id": "auto-1797531484382-1",
+      "fact": "Не публикуйте порт базы без необходимости; используйте том и проверку готовности сервиса.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:18:04.382Z"
+    },
+    {
+      "id": "auto-1797531484383-2",
+      "fact": "Привязка порта приложения к 127.0.0.1 оставляет прямой доступ извне закрытым.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:18:04.383Z"
+    },
+    {
+      "id": "auto-1797531484384-3",
+      "fact": "Caddy автоматически управляет HTTPS, если домен указывает на сервер и доступны порты 80 и 443.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:18:04.384Z"
+    },
+    {
+      "id": "auto-1797531484384-4",
+      "fact": "Доступ через tailnet уменьшает публичную поверхность атаки, но ACL всё равно нужно настроить.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:18:04.384Z"
+    },
+    {
+      "id": "auto-1797531484384-5",
+      "fact": "Перед обновлением проверьте восстановимость резервной копии и не удаляйте тома командой `down -v`.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:18:04.385Z"
+    },
+    {
+      "id": "auto-1797531525595-0",
+      "fact": "set -Eeuo pipefail помогает обнаруживать ошибки Bash-скрипта до их скрытого распространения.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:18:45.595Z"
+    },
+    {
+      "id": "auto-1797531525595-1",
+      "fact": "Для надёжной обработки имён файлов используйте find -print0 и read -d ''.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:18:45.595Z"
+    },
+    {
+      "id": "auto-1797531525595-2",
+      "fact": "Автоматизация должна проверять результат операции и сообщать об ошибках через структурированные логи.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:18:45.596Z"
+    },
+    {
+      "id": "auto-1797531525596-3",
+      "fact": "Список аргументов и check=True снижают риск инъекций и позволяют явно обрабатывать сбои команд.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:18:45.596Z"
+    },
+    {
+      "id": "auto-1797531525597-4",
+      "fact": "Идемпотентный деплой меняет систему только при отличии конфигурации, уменьшая лишние перезапуски.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:18:45.597Z"
+    },
+    {
+      "id": "auto-1797531525597-5",
+      "fact": "Health-check должен иметь таймаут, проверять код ответа и возвращать ненулевой код при недоступности сервиса.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:18:45.597Z"
+    },
+    {
+      "id": "auto-1797531567072-0",
+      "fact": "Связка K extends keyof T и T[K] сохраняет связь между ключом и типом возвращаемого значения.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:19:27.072Z"
+    },
+    {
+      "id": "auto-1797531567073-1",
+      "fact": "Кортеж [T, ...T[]] гарантирует наличие хотя бы одного элемента на уровне типов.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:19:27.073Z"
+    },
+    {
+      "id": "auto-1797531567074-2",
+      "fact": "Обобщённая оболочка ApiResponse<T> позволяет безопасно переиспользовать один тип для разных данных API.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:19:27.074Z"
+    },
+    {
+      "id": "auto-1797531567074-3",
+      "fact": "Дискриминирующее поле позволяет TypeScript безопасно выбрать нужный вариант объединения.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:19:27.074Z"
+    },
+    {
+      "id": "auto-1797531567075-4",
+      "fact": "Проверка на undefined безопаснее, чем отключение строгих проверок или безусловное утверждение `!`.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:19:27.075Z"
+    },
+    {
+      "id": "auto-1797531567075-5",
+      "fact": "Ограничение generic гарантирует минимум свойств, но не разрешает создавать произвольный конкретный подтип T.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T18:19:27.075Z"
+    },
+    {
+      "id": "auto-1797534654775-0",
+      "fact": "Эмбеддинги превращают текст в векторы, чтобы находить смысловую близость между запросом и документами.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:10:54.775Z"
+    },
+    {
+      "id": "auto-1797534654775-1",
+      "fact": "Чанки должны быть смысловыми; метаданные помогают фильтровать и объяснять найденные фрагменты.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:10:54.776Z"
+    },
+    {
+      "id": "auto-1797534654776-2",
+      "fact": "В pgvector размерность столбца vector обязана совпадать с размерностью используемой модели.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:10:54.776Z"
+    },
+    {
+      "id": "auto-1797534654776-3",
+      "fact": "Оператор <=> вычисляет косинусную дистанцию; сортировка по нему возвращает наиболее похожие векторы.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:10:54.776Z"
+    },
+    {
+      "id": "auto-1797534654777-4",
+      "fact": "HNSW ускоряет векторный поиск, но его полноту и задержку нужно проверять на собственном наборе запросов.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:10:54.777Z"
+    },
+    {
+      "id": "auto-1797534654778-5",
+      "fact": "Долгая память должна хранить проверяемые и актуальные факты, а не полный журнал всех сообщений.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:10:54.778Z"
+    },
+    {
+      "id": "ruweb-1797535238655-0",
+      "fact": "Хабр (автотесты на Vitest, поиск регрессий и рефакторинг кода): Make It Right! Максимум пользы, минимум проблем: рекомендации по написанию API автотестов на Python",
+      "score": 8,
+      "teacher": "habr-ru",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:20:38.655Z"
+    },
+    {
+      "id": "ruweb-1797535238656-1",
+      "fact": "Хабр (автотесты на Vitest, поиск регрессий и рефакторинг кода): [Перевод] Используем агентов LLM для миграции кода",
+      "score": 8,
+      "teacher": "habr-ru",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:20:38.656Z"
+    },
+    {
+      "id": "ruweb-1797535238657-2",
+      "fact": "Хабр (автотесты на Vitest, поиск регрессий и рефакторинг кода): Как я заставил ИИ писать код по книжке: Clean Architecture + TDD на автопилоте",
+      "score": 8,
+      "teacher": "habr-ru",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:20:38.657Z"
+    },
+    {
+      "id": "ruweb-1797535238657-3",
+      "fact": "Хабр (автотесты на Vitest, поиск регрессий и рефакторинг кода): [Перевод] Сортировка предупреждений статических анализаторов по приоритету при поиске и исправлении программных ошиб",
+      "score": 8,
+      "teacher": "habr-ru",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:20:38.657Z"
+    },
+    {
+      "id": "ruweb-1797535448600-0",
+      "fact": "Хабр (безопасность веб-приложений: защита ключей, SSRF, XSS, авторизация): OWASP TOP-10: практический взгляд на безопасность веб-приложений",
+      "score": 8,
+      "teacher": "habr-ru",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:24:08.600Z"
+    },
+    {
+      "id": "ruweb-1797535448600-1",
+      "fact": "Хабр (безопасность веб-приложений: защита ключей, SSRF, XSS, авторизация): Безопасность веб-приложений",
+      "score": 8,
+      "teacher": "habr-ru",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:24:08.600Z"
+    },
+    {
+      "id": "ruweb-1797535448601-2",
+      "fact": "Хабр (безопасность веб-приложений: защита ключей, SSRF, XSS, авторизация): Риски информационной безопасности веб-приложений",
+      "score": 8,
+      "teacher": "habr-ru",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:24:08.601Z"
+    },
+    {
+      "id": "ruweb-1797535448601-3",
+      "fact": "Хабр (безопасность веб-приложений: защита ключей, SSRF, XSS, авторизация): Книга «Безопасность веб-приложений»",
+      "score": 8,
+      "teacher": "habr-ru",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:24:08.601Z"
+    },
+    {
+      "id": "mt-1797535642747-0",
+      "fact": "Bash удобен для склейки команд, Python — для более сложной и расширяемой автоматизации.",
+      "score": 9,
+      "teacher": "env-ai:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:27:22.747Z"
+    },
+    {
+      "id": "mt-1797535642747-1",
+      "fact": "`set -Eeuo pipefail` помогает обнаруживать ошибки, но не заменяет проверку входных данных.",
+      "score": 9,
+      "teacher": "env-ai:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:27:22.747Z"
+    },
+    {
+      "id": "mt-1797535642747-2",
+      "fact": "CI-проверка запускает pytest автоматически и показывает результат прямо в pull request.",
+      "score": 9,
+      "teacher": "env-ai:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:27:22.747Z"
+    },
+    {
+      "id": "mt-1797535642748-3",
+      "fact": "pytest превращает повторяющиеся проверки в воспроизводимые тесты, которые можно запускать локально и в CI.",
+      "score": 9,
+      "teacher": "env-ai:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:27:22.748Z"
+    },
+    {
+      "id": "mt-1797535642748-4",
+      "fact": "Секреты храните в настройках CI и передавайте через переменные окружения, а не в исходном коде.",
+      "score": 9,
+      "teacher": "env-ai:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:27:22.748Z"
+    },
+    {
+      "id": "mt-1797535642748-5",
+      "fact": "Начинайте с частой, проверяемой и низкорисковой задачи; сначала испытайте автоматизацию на тестовых данных.",
+      "score": 9,
+      "teacher": "env-ai:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:27:22.748Z"
+    },
+    {
+      "id": "mt-1797535674447-0",
+      "fact": "Связь T между аргументом и результатом позволяет TypeScript автоматически вывести конкретный тип.",
+      "score": 9,
+      "teacher": "env-ai:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:27:54.447Z"
+    },
+    {
+      "id": "mt-1797535674448-1",
+      "fact": "Ограничение extends сохраняет гибкость дженерика и одновременно гарантирует доступ к нужным свойствам.",
+      "score": 9,
+      "teacher": "env-ai:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:27:54.448Z"
+    },
+    {
+      "id": "mt-1797535674448-2",
+      "fact": "Связка K extends keyof T возвращает точный тип выбранного свойства и запрещает недопустимые ключи.",
+      "score": 9,
+      "teacher": "env-ai:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:27:54.448Z"
+    },
+    {
+      "id": "mt-1797535674449-3",
+      "fact": "Опция strict объединяет ключевые проверки и заставляет явно обрабатывать потенциально отсутствующие значения.",
+      "score": 9,
+      "teacher": "env-ai:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:27:54.449Z"
+    },
+    {
+      "id": "mt-1797535674449-4",
+      "fact": "Проверка через tsc --noEmit и поэтапное сравнение полей быстрее выявляют источник несовместимости типов.",
+      "score": 9,
+      "teacher": "env-ai:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:27:54.449Z"
+    },
+    {
+      "id": "mt-1797535674449-5",
+      "fact": "Общее поле-литерал позволяет TypeScript безопасно сужать объединение без приведения к any.",
+      "score": 9,
+      "teacher": "env-ai:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:27:54.449Z"
+    },
+    {
+      "id": "mt-1797535799288-0",
+      "fact": "Канонический URL нужен для прямой ссылки и SEO, а intercepting route — для модального просмотра поверх списка.",
+      "score": 9,
+      "teacher": "env-ai:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:29:59.288Z"
+    },
+    {
+      "id": "mt-1797535799288-1",
+      "fact": "Route Handler в app/api/**/route.ts разделяет HTTP-логику, валидацию и доступ к серверным ресурсам.",
+      "score": 9,
+      "teacher": "env-ai:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:29:59.288Z"
+    },
+    {
+      "id": "mt-1797535799289-2",
+      "fact": "Suspense позволяет отдавать интерфейс частями: быстрый каркас появляется до завершения медленных запросов.",
+      "score": 9,
+      "teacher": "env-ai:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:29:59.289Z"
+    },
+    {
+      "id": "mt-1797535799289-3",
+      "fact": "Фильтр в URL можно воспроизвести, отправить ссылкой и обработать сервером для SEO и SSR.",
+      "score": 9,
+      "teacher": "env-ai:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:29:59.289Z"
+    },
+    {
+      "id": "mt-1797535799291-4",
+      "fact": "DOM-зависимый редактор должен работать на клиенте, а сохранённый HTML необходимо очищать перед выводом.",
+      "score": 9,
+      "teacher": "env-ai:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:29:59.291Z"
+    },
+    {
+      "id": "mt-1797535799291-5",
+      "fact": "Меньше клиентского JavaScript, параллельные запросы и оптимизированные ресурсы обычно улучшают скорость App Router.",
+      "score": 9,
+      "teacher": "env-ai:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:29:59.291Z"
+    },
+    {
+      "id": "mt-1797536175034-0",
+      "fact": "Производное состояние обычно не требует useEffect и дополнительного setState.",
+      "score": 9,
+      "teacher": "env-ai:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:36:15.034Z"
+    },
+    {
+      "id": "mt-1797536175034-1",
+      "fact": "Эффект должен зависеть от всех внешних значений и предотвращать гонки запросов.",
+      "score": 9,
+      "teacher": "env-ai:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:36:15.034Z"
+    },
+    {
+      "id": "mt-1797536175035-2",
+      "fact": "useEffectEvent уменьшает лишние перезапуски эффектов, но требует проверки границ memo и forwardRef.",
+      "score": 9,
+      "teacher": "env-ai:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:36:15.035Z"
+    },
+    {
+      "id": "mt-1797536175035-3",
+      "fact": "Сначала измеряйте узкое место, затем оптимизируйте состояние, пропсы и размер отображаемого списка.",
+      "score": 9,
+      "teacher": "env-ai:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:36:15.035Z"
+    },
+    {
+      "id": "mt-1797536175035-4",
+      "fact": "Быстрый ввод требует локального состояния и приоритета синхронного отображения текста.",
+      "score": 9,
+      "teacher": "env-ai:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:36:15.035Z"
+    },
+    {
+      "id": "mt-1797536175035-5",
+      "fact": "Мобильный UX зависит не только от скорости рендера, но и от ввода, обратной связи и устойчивости к плохой сети.",
+      "score": 9,
+      "teacher": "env-ai:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:36:15.035Z"
+    },
+    {
+      "id": "mt-1797536425585-0",
+      "fact": "readFile с кодировкой возвращает строку; без кодировки — Buffer.",
+      "score": 9,
+      "teacher": "env-ai:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:40:25.585Z"
+    },
+    {
+      "id": "mt-1797536425585-1",
+      "fact": "Потоки подходят для больших файлов и ограничивают использование памяти.",
+      "score": 9,
+      "teacher": "env-ai:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:40:25.585Z"
+    },
+    {
+      "id": "mt-1797536425586-2",
+      "fact": "Не вставляйте пользовательские данные в строку для `exec`.",
+      "score": 9,
+      "teacher": "env-ai:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:40:25.586Z"
+    },
+    {
+      "id": "mt-1797536425586-3",
+      "fact": "`close` сообщает о завершении процесса после закрытия его стандартных потоков.",
+      "score": 9,
+      "teacher": "env-ai:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:40:25.586Z"
+    },
+    {
+      "id": "mt-1797536425587-4",
+      "fact": "Ограничение конкурентности помогает избежать перегрузки памяти и внешних сервисов.",
+      "score": 9,
+      "teacher": "env-ai:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:40:25.587Z"
+    },
+    {
+      "id": "mt-1797536425587-5",
+      "fact": "Запись во временный файл с последующим переименованием снижает риск частичного результата.",
+      "score": 9,
+      "teacher": "env-ai:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:40:25.587Z"
+    },
+    {
+      "id": "auto-1797536464596-0",
+      "fact": "Function calling отделяет решение модели от фактического выполнения операций приложением.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:41:04.596Z"
+    },
+    {
+      "id": "auto-1797536464596-1",
+      "fact": "Инструмент должен проверять входные данные и права независимо от решения модели.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:41:04.596Z"
+    },
+    {
+      "id": "auto-1797536464597-2",
+      "fact": "Хороший план содержит зависимости, критерии успеха и условия пересмотра.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:41:04.597Z"
+    },
+    {
+      "id": "auto-1797536464598-3",
+      "fact": "Динамический план адаптируется к результатам, но нуждается в лимитах и контроле.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:41:04.598Z"
+    },
+    {
+      "id": "auto-1797536464598-4",
+      "fact": "Рефлексия полезна, когда опирается на критерии проверки и меняет следующий шаг.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:41:04.598Z"
+    },
+    {
+      "id": "auto-1797536464598-5",
+      "fact": "Надёжность агента обеспечивают валидация, минимальные права, подтверждения, лимиты и наблюдаемость.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:41:04.598Z"
+    },
+    {
+      "id": "auto-1797536492125-0",
+      "fact": "Для RAG важны смысловые фрагменты, метаданные и проверка размера чанков на реальных запросах.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:41:32.125Z"
+    },
+    {
+      "id": "auto-1797536492126-1",
+      "fact": "Семантический поиск сравнивает эмбеддинги запроса и фрагментов, полученные совместимой моделью.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:41:32.126Z"
+    },
+    {
+      "id": "auto-1797536492126-2",
+      "fact": "Размерность столбца vector должна совпадать с размерностью эмбеддингов вашей модели.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:41:32.126Z"
+    },
+    {
+      "id": "auto-1797536492126-3",
+      "fact": "Оператор <=> в pgvector сортирует векторы по косинусному расстоянию.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:41:32.126Z"
+    },
+    {
+      "id": "auto-1797536492127-4",
+      "fact": "Векторный индекс ускоряет поиск, но его полноту нужно проверять на контрольных запросах.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:41:32.127Z"
+    },
+    {
+      "id": "auto-1797536492127-5",
+      "fact": "Долгая память должна быть минимальной, проверяемой, удаляемой и защищённой контролем доступа.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:41:32.127Z"
+    },
+    {
+      "id": "auto-1797536500331-0",
+      "fact": "Команда `ollama run <модель>` скачивает модель при необходимости и открывает интерактивный чат.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:41:40.331Z"
+    },
+    {
+      "id": "auto-1797536500331-1",
+      "fact": "Modelfile задаёт базовую модель, системную инструкцию и параметры поведения производной модели.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:41:40.331Z"
+    },
+    {
+      "id": "auto-1797536500332-2",
+      "fact": "Чем ниже разрядность квантизации, тем меньше модель и требования к памяти, но потенциально ниже качество.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:41:40.332Z"
+    },
+    {
+      "id": "auto-1797536500333-3",
+      "fact": "Размер GGUF не равен полной потребности в памяти: контекст и служебные буферы требуют дополнительное место.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:41:40.333Z"
+    },
+    {
+      "id": "auto-1797536500333-4",
+      "fact": "LoRA учит модель на примерах поведения, поэтому качество и единообразие датасета важнее его необоснованного увеличения.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:41:40.333Z"
+    },
+    {
+      "id": "auto-1797536500334-5",
+      "fact": "LoRA-адаптер и базовая модель должны соответствовать друг другу; после обучения проверьте качество на новых примерах.",
+      "score": 9,
+      "teacher": "api:claude-fable-5",
+      "student": "osiris-jarvis",
+      "createdAt": "2026-12-17T19:41:40.334Z"
+    }
+  ],
+  "trainingPairs": 260,
+  "verifiedPairs": 260,
+  "history": [
+    {
+      "id": "welcome-1797529909269",
+      "role": "assistant",
+      "text": "История чата очищена. Память, задачи и накопленный опыт сохранены.",
+      "source": "system",
+      "createdAt": "2026-12-17T17:51:49.269Z"
+    },
+    {
+      "id": "u-1797529914407",
+      "role": "user",
+      "text": "Статус системы",
+      "source": "user",
+      "createdAt": "2026-12-17T17:51:54.407Z"
+    },
+    {
+      "id": "a-1797529914409",
+      "role": "assistant",
+      "text": "Ollama не запущена, а JARVIS_API_KEY не задан в .env. Подключи любой из них (или оба для взаимного обучения).",
+      "source": "local-fallback",
+      "createdAt": "2026-12-17T17:51:54.408Z"
+    },
+    {
+      "id": "u-1797529915386",
+      "role": "user",
+      "text": "Мои задачи",
+      "source": "user",
+      "createdAt": "2026-12-17T17:51:55.386Z"
+    },
+    {
+      "id": "a-1797529915389",
+      "role": "assistant",
+      "text": "Ollama не запущена, а JARVIS_API_KEY не задан в .env. Подключи любой из них (или оба для взаимного обучения).",
+      "source": "local-fallback",
+      "createdAt": "2026-12-17T17:51:55.388Z"
+    },
+    {
+      "id": "u-1797529916595",
+      "role": "user",
+      "text": "Что ты помнишь",
+      "source": "user",
+      "createdAt": "2026-12-17T17:51:56.595Z"
+    },
+    {
+      "id": "a-1797529916596",
+      "role": "assistant",
+      "text": "Общая память пока пуста.",
+      "source": "local-memory",
+      "createdAt": "2026-12-17T17:51:56.595Z"
+    },
+    {
+      "id": "u-1797529920086",
+      "role": "user",
+      "text": "Найди свежие новости про ИИ",
+      "source": "user",
+      "createdAt": "2026-12-17T17:52:00.086Z"
+    },
+    {
+      "id": "a-1797529920088",
+      "role": "assistant",
+      "text": "Ollama не запущена, а JARVIS_API_KEY не задан в .env. Подключи любой из них (или оба для взаимного обучения).",
+      "source": "local-fallback",
+      "createdAt": "2026-12-17T17:52:00.087Z"
+    },
+    {
+      "id": "u-1797530321081",
+      "role": "user",
+      "text": "Статус системы",
+      "source": "user",
+      "createdAt": "2026-12-17T17:58:41.081Z"
+    },
+    {
+      "id": "a-1797530321095",
+      "role": "assistant",
+      "text": "Ollama не запущена, а JARVIS_API_KEY не задан в .env. Подключи любой из них (или оба для взаимного обучения).",
+      "source": "local-fallback",
+      "createdAt": "2026-12-17T17:58:41.094Z"
+    },
+    {
+      "id": "u-1797530329715",
+      "role": "user",
+      "text": "Статус системы",
+      "source": "user",
+      "createdAt": "2026-12-17T17:58:49.715Z"
+    },
+    {
+      "id": "a-1797530341686",
+      "role": "assistant",
+      "text": "У меня нет доступа к текущему состоянию вашей системы, поэтому проверить статус в реальном времени не могу.\n\nПо последней имеющейся информации:\n- **Ollama:** не запущена;\n- **JARVIS_API_KEY:** отсутствует в `.env`;\n- **Общая память:** пуста.",
+      "source": "api:claude-fable-5",
+      "learnedBy": "проверяется вторым мозгом…",
+      "createdAt": "2026-12-17T17:59:01.685Z"
+    },
+    {
+      "id": "u-1797530353709",
+      "role": "user",
+      "text": "Найди свежие новости про ИИ",
+      "source": "user",
+      "createdAt": "2026-12-17T17:59:13.709Z"
+    },
+    {
+      "id": "a-1797530373373",
+      "role": "assistant",
+      "text": "Сейчас у меня нет доступа к веб-поиску, поэтому я не могу проверить свежие новости об ИИ на сегодня и не хочу выдавать старую информацию за актуальную. Пришлите ссылки или заголовки — я кратко разберу и сравню их.",
+      "source": "api:claude-fable-5",
+      "learnedBy": "проверяется вторым мозгом…",
+      "createdAt": "2026-12-17T17:59:33.372Z"
+    },
+    {
+      "id": "u-1797530382523",
+      "role": "user",
+      "text": "Погода Москва",
+      "source": "user",
+      "createdAt": "2026-12-17T17:59:42.523Z"
+    },
+    {
+      "id": "a-1797530403096",
+      "role": "assistant",
+      "text": "У меня нет доступа к данным о погоде в реальном времени, поэтому не могу надёжно сообщить текущую погоду в Москве. Проверьте её в приложении погоды или на Яндекс Погоде.",
+      "source": "api:claude-fable-5",
+      "learnedBy": "проверяется вторым мозгом…",
+      "createdAt": "2026-12-17T18:00:03.095Z"
+    },
+    {
+      "id": "u-1797530441891",
+      "role": "user",
+      "text": "Запусти обучение моей модели ии",
+      "source": "user",
+      "createdAt": "2026-12-17T18:00:41.891Z"
+    },
+    {
+      "id": "a-1797530446532",
+      "role": "assistant",
+      "text": "Я не могу запустить обучение на вашем устройстве из этого чата: у меня нет доступа к вашей системе. По последнему известному статусу Ollama не запущена, а `JARVIS_API_KEY` не задан.\n\nЧтобы начать, запустите Ollama и укажите ключ в `.env`. Если пришлёте команду запуска проекта или текст ошибки, помогу настроить обучение.",
+      "source": "api:claude-fable-5",
+      "learnedBy": "проверяется вторым мозгом…",
+      "createdAt": "2026-12-17T18:00:46.531Z"
+    }
+  ],
+  "nextTaskId": 1
+}
