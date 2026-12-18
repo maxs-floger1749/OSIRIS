@@ -3,6 +3,7 @@ import path from 'node:path';
 import { execSync } from 'node:child_process';
 
 const ROOT = process.cwd();
+const LOCAL_ONLY = process.env.OSIRIS_LOCAL_ONLY === '1';
 const DATA_DIR = path.join(ROOT, '.osiris_data');
 const BRAIN_FILE = path.join(DATA_DIR, 'brain.json');
 const CURRICULUM_FILE = path.join(DATA_DIR, 'curriculum.json');
@@ -297,6 +298,12 @@ async function askAllTeachers(topic, webFindings) {
 
   const outputs = [];
 
+  // Local-only mode never contacts cloud AI providers or external research sources.
+  if (LOCAL_ONLY) {
+    const local = await callOllamaTeacher(messages);
+    return local ? [local] : [];
+  }
+
   // Primary teacher: Google Gemini Developer API (key supplied via GitHub Secret).
   const gemini = await callGeminiTeacher(messages);
   if (gemini) outputs.push(gemini);
@@ -339,7 +346,7 @@ async function runCycle(customTopic) {
   const topic = customTopic || nextTopic();
   log(`=== Цикл обучения: «${topic}» ===`);
 
-  const web = await researchTopic(topic);
+  const web = LOCAL_ONLY ? [] : await researchTopic(topic);
   log(`Интернет-поиск (Хабр / Вики RU / Новости): найдено материалов ${web.length}`);
 
   const teacherOutputs = await askAllTeachers(topic, web);
