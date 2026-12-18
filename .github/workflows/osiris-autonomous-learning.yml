@@ -40,6 +40,7 @@ jobs:
         env:
           OSIRIS_DISABLE_PROVIDER_FILE: "1"
           TRAINING_TOPIC: ${{ inputs.topic }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           JARVIS_API_KEY: ${{ secrets.JARVIS_API_KEY }}
           JARVIS_API_BASE: ${{ secrets.JARVIS_API_BASE }}
           JARVIS_MODEL: ${{ secrets.JARVIS_MODEL }}
