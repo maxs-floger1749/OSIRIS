@@ -64,6 +64,7 @@ interface BrainState {
 const DATA_DIR = path.join(process.cwd(), '.osiris_data');
 const BRAIN_FILE = path.join(DATA_DIR, 'brain.json');
 const ALL_DATASET_FILE = path.join(DATA_DIR, 'training_pairs.jsonl');
+const VERIFIED_DATASET_FILE = path.join(DATA_DIR, 'training_pairs_verified.jsonl');
 const CANDIDATE_DATASET_FILE = path.join(DATA_DIR, 'training_pairs_candidates.jsonl');
 
 function loadBrain(): BrainState {
@@ -120,6 +121,24 @@ function appendJsonl(filePath: string, payload: unknown): void {
   }
 }
 
+function countHumanVerifiedPairs(): number {
+  try {
+    if (!fs.existsSync(VERIFIED_DATASET_FILE)) return 0;
+    return fs.readFileSync(VERIFIED_DATASET_FILE, 'utf8').split(/\r?\n/).filter((line) => {
+      if (!line.trim()) return false;
+      try {
+        const record = JSON.parse(line) as { status?: unknown; verifiedBy?: unknown; verifiedAt?: unknown };
+        return record.status === 'verified' && typeof record.verifiedBy === 'string' && Boolean(record.verifiedBy.trim()) &&
+          typeof record.verifiedAt === 'string' && Boolean(record.verifiedAt.trim());
+      } catch {
+        return false;
+      }
+    }).length;
+  } catch {
+    return 0;
+  }
+}
+
 function cleanHtml(s: string): string {
   return s
     .replace(/<[^>]+>/g, ' ')
@@ -143,7 +162,7 @@ function getSystemSnapshot(state: BrainState): string {
     `Ollama URL: ${process.env.OLLAMA_URL || 'http://127.0.0.1:11434'} (${process.env.OLLAMA_MODEL || 'qwen2.5:3b'})`,
     `Облачный ИИ-учитель: ${process.env.JARVIS_API_KEY ? `подключён (${process.env.JARVIS_MODEL || 'claude-fable-5'})` : 'не настроен'}`,
     `Память: ${state.memories.length} записей | Активных задач: ${state.tasks.filter((t) => !t.done).length}`,
-    `Датасет для обучения своей ИИ: ${state.verifiedPairs} проверенных пар (всего ${state.trainingPairs})`,
+    `Датасет для обучения своей ИИ: ${countHumanVerifiedPairs()} проверенных пар (всего ${state.trainingPairs})`,
   ].join('\n');
 }
 
@@ -483,7 +502,7 @@ async function runCurriculumTraining(topic: string, state: BrainState): Promise<
       added += 1;
     }
     return {
-      text: `Подготовил кандидатов для будущей проверки по теме «${topic}».\n• Новых кандидатов: ${added}\n• Проверенных пар: ${state.verifiedPairs}\n• Весы модели не менялись. Кандидаты не считаются обучением и не попали в проверенный датасет.`,
+      text: `Подготовил кандидатов для будущей проверки по теме «${topic}».\n• Новых кандидатов: ${added}\n• Проверенных пар: ${countHumanVerifiedPairs()}\n• Весы модели не менялись. Кандидаты не считаются обучением и не попали в проверенный датасет.`,
       source: teacherRes.source,
     };
   } catch {
@@ -581,21 +600,21 @@ function loadLastSeen(state: BrainState): LastSeen {
       return JSON.parse(fs.readFileSync(LAST_SEEN_FILE, 'utf8')) as LastSeen;
     }
   } catch { /* ignore */ }
-  return { at: new Date(0).toISOString(), verifiedPairs: state.verifiedPairs, knowledgeCount: state.knowledge.length };
+  return { at: new Date(0).toISOString(), verifiedPairs: countHumanVerifiedPairs(), knowledgeCount: state.knowledge.length };
 }
 
 function saveLastSeen(state: BrainState): void {
   if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
   fs.writeFileSync(
     LAST_SEEN_FILE,
-    JSON.stringify({ at: new Date().toISOString(), verifiedPairs: state.verifiedPairs, knowledgeCount: state.knowledge.length }, null, 2),
+    JSON.stringify({ at: new Date().toISOString(), verifiedPairs: countHumanVerifiedPairs(), knowledgeCount: state.knowledge.length }, null, 2),
     'utf8'
   );
 }
 
 function buildAwayReport(state: BrainState) {
   const seen = loadLastSeen(state);
-  const newPairs = Math.max(0, state.verifiedPairs - (seen.verifiedPairs || 0));
+  const newPairs = Math.max(0, countHumanVerifiedPairs() - (seen.verifiedPairs || 0));
   const seenTime = new Date(seen.at || 0).getTime();
   const recentFacts = state.knowledge
     .filter((k) => k.status === 'verified' && new Date(k.createdAt || 0).getTime() > seenTime)
@@ -644,7 +663,7 @@ export async function GET() {
       memories: state.memories.length,
       tasksActive: state.tasks.filter((t) => !t.done).length,
       knowledge: state.knowledge.length,
-      verifiedPairs: state.verifiedPairs,
+      verifiedPairs: countHumanVerifiedPairs(),
       trainingPairs: state.trainingPairs,
     },
     awayReport: buildAwayReport(state),
@@ -697,7 +716,7 @@ export async function POST(req: Request) {
         memories: state.memories.length,
         tasksActive: state.tasks.filter((t) => !t.done).length,
         knowledge: state.knowledge.length,
-        verifiedPairs: state.verifiedPairs,
+        verifiedPairs: countHumanVerifiedPairs(),
         trainingPairs: state.trainingPairs,
       },
       history: state.history,
@@ -836,7 +855,7 @@ export async function POST(req: Request) {
       memories: state.memories.length,
       tasksActive: state.tasks.filter((t) => !t.done).length,
       knowledge: state.knowledge.length,
-      verifiedPairs: state.verifiedPairs,
+      verifiedPairs: countHumanVerifiedPairs(),
       trainingPairs: state.trainingPairs,
     },
     history: state.history,
@@ -862,7 +881,7 @@ export async function DELETE() {
       memories: state.memories.length,
       tasksActive: state.tasks.filter((t) => !t.done).length,
       knowledge: state.knowledge.length,
-      verifiedPairs: state.verifiedPairs,
+      verifiedPairs: countHumanVerifiedPairs(),
       trainingPairs: state.trainingPairs,
     },
   });
