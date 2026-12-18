@@ -25,6 +25,7 @@ interface LearnedRule {
 
 interface KnowledgeEntry {
   id: string;
+  status?: 'candidate' | 'verified' | 'rejected';
   fact: string;
   score: number;
   teacher: string;
@@ -548,7 +549,7 @@ async function judgeAndLearnInBackground(entryId: string, userMsg: string, teach
 function buildSystemPrompt(state: BrainState, liveContext: string, webSources: WebSource[]): string {
   const mem = state.memories.slice(-15).map((m) => `- ${m.text}`).join('\n');
   const tasks = state.tasks.slice(-15).map((t) => `- ${t.done ? '[готово]' : '[активно]'} #${t.id} ${t.title}`).join('\n');
-  const shared = state.knowledge.slice(-20).map((k) => `- ${k.fact}`).join('\n');
+  const shared = state.knowledge.filter((k) => k.status === 'verified').slice(-20).map((k) => `- ${k.fact}`).join('\n');
   const web = webSources.map((s, i) => `[${i + 1}] ${s.title} (${s.url})\n${s.snippet}`).join('\n\n');
 
   return [
@@ -597,7 +598,7 @@ function buildAwayReport(state: BrainState) {
   const newPairs = Math.max(0, state.verifiedPairs - (seen.verifiedPairs || 0));
   const seenTime = new Date(seen.at || 0).getTime();
   const recentFacts = state.knowledge
-    .filter((k) => new Date(k.createdAt || 0).getTime() > seenTime)
+    .filter((k) => k.status === 'verified' && new Date(k.createdAt || 0).getTime() > seenTime)
     .slice(-5);
 
   if (newPairs <= 0 && recentFacts.length === 0) return null;
