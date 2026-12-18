@@ -52,6 +52,14 @@ function fakeSite(over: Partial<Site> = {}) {
 }
 
 describe('what the assistant can see', () => {
+  it('uses the JARVIS persona and replies in the reader language', () => {
+    const prompt = systemPrompt();
+    expect(prompt).toContain('PERSONALITY AND COMMUNICATION');
+    expect(prompt).toContain('Reply in the language the reader used most recently');
+    expect(prompt).toContain('British English');
+    expect(prompt).toContain('Never imply access to devices');
+  });
+
   it('puts every feed into one shape and skips rows it cannot place or name', () => {
     const quakes = entitiesOf(data(), 'earthquakes');
     expect(quakes).toHaveLength(4);
