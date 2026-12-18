@@ -833,7 +833,7 @@ async function warmCctvCatalog() {
 }
 
 /** Test seam — drops queued refreshes between cases. */
-function clearCctvRefreshes() {
+export function clearCctvRefreshes() {
   refreshing.clear();
   backedOff.clear();
   regionPool.reset();
