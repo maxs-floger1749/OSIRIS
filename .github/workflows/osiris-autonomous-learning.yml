@@ -7,8 +7,9 @@ on:
       - '.github/workflows/osiris-autonomous-learning.yml'
       - 'tools/master-trainer.mjs'
   schedule:
-    # GitHub Actions uses UTC. Runs four times per day.
-    - cron: "17 */6 * * *"
+    # GitHub Actions uses UTC. One bounded learning cycle every hour.
+    # GitHub may delay scheduled runs during high load; this is not a real-time worker.
+    - cron: "23 * * * *"
   workflow_dispatch:
     inputs:
       topic:
