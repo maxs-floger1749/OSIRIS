@@ -47,7 +47,9 @@ export function useDictation(onFinal: (text: string) => void) {
     const Ctor = recognitionCtor();
     if (!Ctor || rec.current) return;
     const r = new Ctor();
-    r.lang = navigator.language || 'en-US';
+    const browserLanguage = (navigator.language || '').toLowerCase();
+    // Russian is the product's default language; English dictation uses UK English.
+    r.lang = browserLanguage.startsWith('en') ? 'en-GB' : 'ru-RU';
     r.interimResults = true;
     r.continuous = false;
     finalRef.current = '';
@@ -80,12 +82,35 @@ export function useDictation(onFinal: (text: string) => void) {
   return { supported, listening, heard, error, start, stop };
 }
 
-/** Reads a reply aloud, bullets and all, cutting off whatever was being read before. */
+/** Pick a natural voice for the language of the reply, preferring a British English voice. */
+function preferredVoice(language: 'ru-RU' | 'en-GB'): SpeechSynthesisVoice | null {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
+  const voices = window.speechSynthesis.getVoices();
+  const exact = voices.find(v => v.lang.toLowerCase() === language.toLowerCase());
+  if (exact) return exact;
+  if (language === 'en-GB') {
+    return voices.find(v => /^en-gb\b/i.test(v.lang))
+      ?? voices.find(v => /^en-.*(british|uk)/i.test(v.name))
+      ?? voices.find(v => /^en-/i.test(v.lang))
+      ?? null;
+  }
+  return voices.find(v => /^ru-/i.test(v.lang)) ?? null;
+}
+
+/** Reads a reply aloud in Russian or British English, cutting off the previous utterance. */
 export function speak(text: string) {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+  const clean = text.replace(/^- /gm, '').replace(/\s+/g, ' ').trim();
+  if (!clean) return;
   window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text.replace(/^- /gm, '').replace(/\s+/g, ' ').trim());
-  u.rate = 1.03;
+  const language: 'ru-RU' | 'en-GB' = /[А-Яа-яЁё]/.test(clean) ? 'ru-RU' : 'en-GB';
+  const u = new SpeechSynthesisUtterance(clean);
+  u.lang = language;
+  const voice = preferredVoice(language);
+  if (voice) u.voice = voice;
+  // A measured delivery is closer to the calm, composed JARVIS persona.
+  u.rate = 0.96;
+  u.pitch = 1;
   window.speechSynthesis.speak(u);
 }
 
