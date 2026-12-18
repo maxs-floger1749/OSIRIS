@@ -42,7 +42,7 @@ interface AircraftDetail {
 }
 
 /** readsb shards traces by the last two characters of the hex address. */
-function shardFor(icao24: string): string {
+export function shardFor(icao24: string): string {
   return icao24.trim().toLowerCase().slice(-2);
 }
 
@@ -66,7 +66,7 @@ interface TraceFile {
  * from the newest point: skip time parked, take the airborne run, and stop at
  * the previous stint on the ground.
  */
-function currentLeg(
+export function currentLeg(
   rows: Array<Array<number | string | null>>,
   /** Ground samples in a row before it counts as a real stop, not a blip. */
   minGroundRun = 4,
@@ -114,7 +114,7 @@ const DEPARTURE_CEILING_FT = 10_000;
  * Anything else stays null. An aircraft first seen at cruise has no knowable
  * origin, and one still airborne has no knowable destination.
  */
-function legEndpoints(
+export function legEndpoints(
   track: [number, number][],
   altitudes: (number | null)[],
   landed: boolean,
@@ -136,7 +136,7 @@ function legEndpoints(
  * the path still starts and ends where the aircraft did. A 5,000-point trace
  * is ~120 KB and renders no better than a few hundred at map scale.
  */
-function downsample<T>(points: T[], max: number): T[] {
+export function downsample<T>(points: T[], max: number): T[] {
   if (points.length <= max) return points;
   const step = (points.length - 1) / (max - 1);
   const out: T[] = [];
@@ -145,7 +145,7 @@ function downsample<T>(points: T[], max: number): T[] {
 }
 
 /** Pull identity and the flown path out of a readsb trace file. */
-function parseTrace(
+export function parseTrace(
   json: TraceFile,
   maxPoints = 700,
   /** Draw only the flight in progress; the full history is rarely meaningful. */
