@@ -28,15 +28,21 @@ jobs:
           node-version: 22
           cache: npm
 
-      - run: npm ci
+      - name: Install dependencies
+        id: install
+        run: npm ci
 
+      # Always run each check after installation, even if an earlier check fails.
       - name: Unit tests
+        if: always() && steps.install.outcome == 'success'
         run: npx vitest run
 
       - name: Type-check
+        if: always() && steps.install.outcome == 'success'
         run: npx tsc --noEmit
 
       # Production dependencies only: the dev tool chain (vitest, eslint)
       # never ships in the image.
       - name: Dependency advisories
+        if: always() && steps.install.outcome == 'success'
         run: npm audit --omit=dev --audit-level=high
