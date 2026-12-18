@@ -834,14 +834,9 @@ export async function POST(req: Request) {
           reply = retryRes;
         } else {
           reply = {
-            text: 'Я не знала ответ, поэтому сама изучила эту тему по российским источникам (Хабр / Википедия):
-
-' +
-              ruSources.map((r, i) => `${i + 1}. ${r.title}
-${r.snippet}`).join('
-
-'),
-            source: 'ru-auto-learn',
+              text: 'Я не знала ответ, поэтому сама изучила эту тему по российским источникам (Хабр / Википедия):\n\n' +
+                ruSources.map((r, i) => `${i + 1}. ${r.title}\n${r.snippet}`).join('\n'),
+              source: 'ru-auto-learn',
           };
         }
       }

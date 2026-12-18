@@ -22,4 +22,7 @@ export type SyncEvent =
   | { eventSeq: number; type: 'approval.resolved'; approvalId: string; status: ApprovalRequest['status'] }
   | { eventSeq: number; type: 'memory.updated'; memoryId: string; memoryType: MemoryType };
 
-export type SyncEventInput = SyncEvent extends infer E ? Omit<E, 'eventSeq'> : never;
+type DistributiveOmit<T, K extends PropertyKey> =
+  T extends unknown ? Omit<T, K> : never;
+
+export type SyncEventInput = DistributiveOmit<SyncEvent, 'eventSeq'>;

@@ -33,9 +33,9 @@ if (!globalForSDK.sdkIngestLog) {
 const SDK_KEY = process.env.SDK_INGEST_KEY;
 
 /** Largest request body accepted, in bytes. */
-export const MAX_BODY_BYTES = 2_000_000;
+const MAX_BODY_BYTES = 2_000_000;
 /** Most entities held at once; new ids beyond this are refused, updates still land. */
-export const MAX_STORED_ENTITIES = 20_000;
+const MAX_STORED_ENTITIES = 20_000;
 
 const digest = (s: string) => createHash('sha256').update(s).digest();
 

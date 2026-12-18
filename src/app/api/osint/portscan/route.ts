@@ -6,7 +6,7 @@ import { getClientIp, isRateLimited, validateHost } from '@/lib/ssrf-guard';
 export const dynamic = 'force-dynamic';
 
 /** One open port as the Recon PORT SCAN shows it. */
-export interface ScannedPort {
+interface ScannedPort {
   port: number;
   transport: string;
   service?: string;
@@ -19,7 +19,7 @@ export interface ScannedPort {
   last_seen?: string;
 }
 
-export interface PortScanResult {
+interface PortScanResult {
   target: string;
   ip: string;
   /** `shodan` is the full host API (needs SHODAN_API_KEY); `internetdb` the keyless fallback. */

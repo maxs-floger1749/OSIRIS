@@ -7,7 +7,7 @@ import { isRateLimited, getClientIp } from '@/lib/ssrf-guard';
  * so only a whole line counts: a substring test called 1.1.1.1 an exit node
  * because 11.1.1.10 was one.
  */
-export function onTorExitList(list: string, ip: string): boolean {
+function onTorExitList(list: string, ip: string): boolean {
   return list.split('\n').some(line => line.trim() === ip);
 }
 

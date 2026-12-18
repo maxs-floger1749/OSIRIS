@@ -21,7 +21,7 @@ const VALHALLA_BASE = 'https://valhalla1.openstreetmap.de';
 const VALHALLA = `${VALHALLA_BASE}/route`;
 const OSRM = 'https://router.project-osrm.org/route/v1';
 
-export type TravelMode = 'auto' | 'bicycle' | 'pedestrian';
+type TravelMode = 'auto' | 'bicycle' | 'pedestrian';
 
 /** Minimal shapes of the upstream payloads — only the fields OSIRIS reads. */
 interface ValhallaManeuver {
@@ -45,19 +45,19 @@ interface ValhallaTrip {
     has_ferry?: boolean;
   };
 }
-export interface ValhallaResponse {
+interface ValhallaResponse {
   trip?: ValhallaTrip;
   /** Populated when `alternates` is requested and the network offers a choice. */
   alternates?: Array<{ trip?: ValhallaTrip }>;
 }
 
-export interface OsrmStep {
+interface OsrmStep {
   name?: string;
   distance?: number;
   duration?: number;
   maneuver?: { type?: string; modifier?: string; exit?: number; location?: [number, number] };
 }
-export interface OsrmResponse {
+interface OsrmResponse {
   routes?: Array<{
     distance?: number;
     duration?: number;
@@ -66,7 +66,7 @@ export interface OsrmResponse {
   }>;
 }
 
-export interface DirectionStep {
+interface DirectionStep {
   instruction: string;
   distance: number; // metres
   duration: number; // seconds
@@ -74,14 +74,14 @@ export interface DirectionStep {
   type: string;
 }
 
-export interface ElevationPoint {
+interface ElevationPoint {
   /** Metres travelled from the start of the route. */
   distance: number;
   /** Metres above sea level. */
   height: number;
 }
 
-export interface DirectionsResult {
+interface DirectionsResult {
   provider: 'valhalla' | 'osrm';
   mode: TravelMode;
   distance: number;
@@ -99,7 +99,7 @@ export interface DirectionsResult {
 }
 
 /** What the operator asked the router to keep off the route. */
-export interface AvoidOptions {
+interface AvoidOptions {
   tolls?: boolean;
   highways?: boolean;
   ferries?: boolean;
@@ -109,7 +109,7 @@ export interface AvoidOptions {
  * Decode an encoded polyline. Valhalla uses precision 6, OSRM's polyline
  * default is 5 — the caller passes the right one.
  */
-export function decodePolyline(encoded: string, precision = 6): [number, number][] {
+function decodePolyline(encoded: string, precision = 6): [number, number][] {
   const factor = Math.pow(10, precision);
   const coords: [number, number][] = [];
   let index = 0;
@@ -143,7 +143,7 @@ export function decodePolyline(encoded: string, precision = 6): [number, number]
 }
 
 /** Valhalla maneuver type -> a coarse icon key the UI can switch on. */
-export function valhallaManeuverKind(type: number): string {
+function valhallaManeuverKind(type: number): string {
   if (type === 4 || type === 5 || type === 6) return 'arrive';
   if (type === 1 || type === 2 || type === 3) return 'depart';
   if (type === 15 || type === 16 || type === 17 || type === 18 || type === 19 || type === 20) return 'roundabout';
@@ -154,12 +154,12 @@ export function valhallaManeuverKind(type: number): string {
   return 'straight';
 }
 
-export function normalizeValhalla(json: ValhallaResponse, mode: TravelMode): DirectionsResult | null {
+function normalizeValhalla(json: ValhallaResponse, mode: TravelMode): DirectionsResult | null {
   return normalizeValhallaTrip(json?.trip, mode);
 }
 
 /** Primary route plus any alternates the engine offered, best first. */
-export function normalizeValhallaAll(json: ValhallaResponse, mode: TravelMode): DirectionsResult[] {
+function normalizeValhallaAll(json: ValhallaResponse, mode: TravelMode): DirectionsResult[] {
   const out: DirectionsResult[] = [];
   const primary = normalizeValhallaTrip(json?.trip, mode);
   if (primary) out.push(primary);
@@ -209,7 +209,7 @@ function normalizeValhallaTrip(trip: ValhallaTrip | undefined, mode: TravelMode)
 }
 
 /** Build human text for an OSRM maneuver — OSRM ships no instruction strings. */
-export function osrmInstruction(step: OsrmStep): string {
+function osrmInstruction(step: OsrmStep): string {
   const type: string = step?.maneuver?.type || '';
   const modifier: string = step?.maneuver?.modifier || '';
   const road: string = (step?.name || '').trim();
@@ -245,7 +245,7 @@ export function osrmInstruction(step: OsrmStep): string {
   }
 }
 
-export function normalizeOsrm(json: OsrmResponse, mode: TravelMode): DirectionsResult | null {
+function normalizeOsrm(json: OsrmResponse, mode: TravelMode): DirectionsResult | null {
   const route = json?.routes?.[0];
   if (!route?.geometry?.coordinates?.length) return null;
 
@@ -285,7 +285,7 @@ function parsePoint(raw: string | null): { lat: number; lng: number } | null {
  * 0 means "only if there is no other way" — which is the behaviour a user
  * expects from an "avoid tolls" switch.
  */
-export function buildCostingOptions(mode: TravelMode, avoid: AvoidOptions): Record<string, unknown> {
+function buildCostingOptions(mode: TravelMode, avoid: AvoidOptions): Record<string, unknown> {
   const o: Record<string, number> = {};
   if (avoid.tolls) o.use_tolls = 0;
   if (avoid.highways) o.use_highways = 0;

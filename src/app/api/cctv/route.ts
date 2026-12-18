@@ -824,7 +824,7 @@ function ensureRestored(): Promise<void> {
   return restoring;
 }
 
-export async function warmCctvCatalog() {
+async function warmCctvCatalog() {
   await ensureRestored();
   // Then bring it up to date, and save whatever it became.
   await collectRegions(ALL_REGIONS());
@@ -833,7 +833,7 @@ export async function warmCctvCatalog() {
 }
 
 /** Test seam — drops queued refreshes between cases. */
-export function clearCctvRefreshes() {
+function clearCctvRefreshes() {
   refreshing.clear();
   backedOff.clear();
   regionPool.reset();

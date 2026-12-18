@@ -38,7 +38,7 @@ const ARCGIS_SEARCH_URL = 'https://www.arcgis.com/sharing/rest/search';
  */
 const ARCGIS_SERVICE_ROOT = /\/rest\/services\/.+\/(?:Feature|Map)Server$/i;
 
-export interface ServiceTarget {
+interface ServiceTarget {
   /** The service itself, with no layer and no /query. */
   root: URL;
   /** The layer the caller asked for, or null if they named the service root. */
@@ -46,7 +46,7 @@ export interface ServiceTarget {
 }
 
 /** A caller-supplied service URL, split and validated, or null if it is not one. */
-export function featureServiceTarget(service: string): ServiceTarget | null {
+function featureServiceTarget(service: string): ServiceTarget | null {
   let url: URL;
   try {
     url = new URL(service);
@@ -89,14 +89,14 @@ export function featureServiceTarget(service: string): ServiceTarget | null {
  * URL" reads like a security refusal or a typo. Name the kind instead. This
  * only chooses the wording; no request is made either way.
  */
-export function unsupportedServiceKind(service: string): string | null {
+function unsupportedServiceKind(service: string): string | null {
   const kind = /\/rest\/services\/.+\/(\w+Server)(?:\/\d+)?\/?(?:[?#].*)?$/i.exec(service)?.[1];
   if (!kind || /^(?:Feature|Map)Server$/i.test(kind)) return null;
   return kind;
 }
 
 /** Where a layer's features are asked for. */
-export const layerQueryUrl = (root: URL, layer: number): URL => {
+const layerQueryUrl = (root: URL, layer: number): URL => {
   const url = new URL(root.toString());
   url.pathname = `${root.pathname}/${layer}`;
   url.pathname += '/query';

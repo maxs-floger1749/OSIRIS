@@ -18,7 +18,7 @@ import { NextResponse } from 'next/server';
 
 const BASE = 'https://cavalier.hudsonrock.com/api/json/v2/osint-tools';
 
-export type AssetType = 'email' | 'domain' | 'username' | 'phone';
+type AssetType = 'email' | 'domain' | 'username' | 'phone';
 
 // A phone number is looked up through the username endpoint — that is what
 // Hudson Rock exposes; there is no search-by-phone.
@@ -35,7 +35,7 @@ const ENDPOINTS: Record<AssetType, { path: string; param: string }> = {
  * dot a domain is matched on, and a phone number must be tested before the
  * username catch-all.
  */
-export function detectAssetType(raw: string): AssetType {
+function detectAssetType(raw: string): AssetType {
   const q = raw.trim();
   if (q.includes('@')) return 'email';
   if (/^\+?[\d][\d\s().-]{6,}$/.test(q)) return 'phone';

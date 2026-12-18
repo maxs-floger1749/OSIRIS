@@ -21,7 +21,7 @@ const MAX_ENTRIES = 300;
 const cache = new Map<string, { until: number; jpeg: Buffer | null }>();
 
 /** For tests. */
-export const clearBudapestPictureCache = () => cache.clear();
+const clearBudapestPictureCache = () => cache.clear();
 
 export async function GET(req: Request) {
   const id = new URL(req.url).searchParams.get('id') ?? '';

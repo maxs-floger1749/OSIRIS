@@ -1,0 +1,836 @@
+{
+  "date": "2026-12-17T23-39-02-412Z",
+  "scanned": 803,
+  "findings": [
+    {
+      "level": "REVIEW",
+      "file": "intel/server.js",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "public/vendor/maplibre/6.7.0/maplibre-gl-shared.mjs",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "HIGH",
+      "file": "public/vendor/maplibre/6.7.0/maplibre-gl-worker.mjs",
+      "message": "Обнаружен eval(): риск выполнения произвольного кода"
+    },
+    {
+      "level": "REVIEW",
+      "file": "public/vendor/maplibre/6.7.0/maplibre-gl-worker.mjs",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/air-quality/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/aircraft/live/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/arcgis/route.test.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/arcgis/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/basemap/[...path]/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/alabama.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/alertcalifornia.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/andorra.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/arlington.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/austin.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/basque.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/beaufort.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/brno.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/budapest.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/calgary.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/cars-graphql.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/cars511x.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/croatia.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/daegu.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/delaware.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/durham.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/estonia.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/france.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/geneva.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/horizons.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/houston-transtar.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/inforoute.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/ingv.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/italy.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/iteris-atis.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/japan-rivers.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/japan-roads.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/king-county.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/koeln.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/lawrence.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/lexington.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/luxembourg.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/macau.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/madrid.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/maryland.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/missouri.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/new-jersey.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/new-mexico.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/north-dakota.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/northeast.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/norway.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/ohio.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/playing.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/queensland.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/scotland.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/seattle.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/semarang.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/seoul.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/singapore.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/south-africa.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/southcarolina.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/stream/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/sweden.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/tallinn.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/texas.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/usgs-rivers.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/usgs-volcanoes.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/virginia.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/wsdot.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cctv/york-region.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cloudflare-radar/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/conflicts/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/country-risk/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/crypto/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cyber-attacks/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/cyber-threats/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/earthquakes/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/entity/expand/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/fires/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/flights/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/frontlines/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/gdelt/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/geo/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/infrastructure/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/jarvis/chat/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/jarvis/providers/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/markets/history/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/markets/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/news/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/osint/bgp/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/osint/certs/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/osint/cve/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/osint/dns/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/osint/github/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/osint/hudsonrock/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/osint/ip/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/osint/leaks/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/osint/mac/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/osint/portscan/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/osint/shodan/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/osint/sweep/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/osint/threats/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/osint/whois/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/radar/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/rain/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/region-dossier/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/satellites/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/scm-suppliers/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/sentinel/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/space-weather/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/api/weather/route.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/docs/DocsClient.tsx",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/docs/docsPrimitives.tsx",
+      "message": "Проверьте защиту HTML от XSS"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/app/layout.tsx",
+      "message": "Проверьте защиту HTML от XSS"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/assistant/automation/rss-freelance-adapter.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/assistant/automation/telegram-control-bot.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/assistant/core/llm-planner.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/components/AircraftCard.tsx",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/components/CameraViewer.tsx",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/components/DirectionsBar.tsx",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/components/GlobalStatusBar.tsx",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/components/OsintPanel.tsx",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/components/OsirisMap.tsx",
+      "message": "Проверьте присваивание innerHTML"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/components/OsirisMap.tsx",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/components/RainBar.tsx",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/components/SatelliteCard.tsx",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/components/SearchBar.tsx",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/components/oi/engine.tsx",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/lib/airports.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/lib/basemap/tile-backup.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/lib/chainFeeds.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/lib/chainIntel.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/lib/cutout-imagery.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/lib/cutout-scene.ts",
+      "message": "Проверьте присваивание innerHTML"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/lib/cutout-terrain.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/lib/gdeltEvents.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/lib/geosearch.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/lib/lidar/usgs.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/lib/map-click-fx.ts",
+      "message": "Проверьте присваивание innerHTML"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/lib/map-click-fx.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/lib/map-popup.ts",
+      "message": "Проверьте присваивание innerHTML"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/lib/oi/web.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/lib/sanctions.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/lib/sherlock.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/lib/skyline.test.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/lib/terrain-tiles.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "src/middleware.ts",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "tools/auto-trainer.mjs",
+      "message": "Проверьте выполнение системных команд и обработку пользовательского ввода"
+    },
+    {
+      "level": "REVIEW",
+      "file": "tools/auto-trainer.mjs",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "tools/generate-aprr-catalogue.mjs",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "tools/generate-mississippi-catalogue.mjs",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "tools/generate-south-africa-catalogue.mjs",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "tools/generate-transit-feeds.mjs",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "tools/generate-west-virginia-catalogue.mjs",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "tools/master-trainer.mjs",
+      "message": "Проверьте выполнение системных команд и обработку пользовательского ввода"
+    },
+    {
+      "level": "REVIEW",
+      "file": "tools/master-trainer.mjs",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "HIGH",
+      "file": "tools/osiris-code-doctor.mjs",
+      "message": "Обнаружен eval(): риск выполнения произвольного кода"
+    },
+    {
+      "level": "HIGH",
+      "file": "tools/osiris-code-doctor.mjs",
+      "message": "Обнаружен new Function(): динамическое выполнение кода"
+    },
+    {
+      "level": "REVIEW",
+      "file": "tools/osiris-code-doctor.mjs",
+      "message": "Проверьте защиту HTML от XSS"
+    },
+    {
+      "level": "REVIEW",
+      "file": "tools/osiris-research.mjs",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "tools/preview-smoke.mjs",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "tools/telegram-bot.mjs",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "REVIEW",
+      "file": "tools/web-learner.mjs",
+      "message": "Проверьте выполнение системных команд и обработку пользовательского ввода"
+    },
+    {
+      "level": "REVIEW",
+      "file": "tools/web-learner.mjs",
+      "message": "Проверьте сетевые запросы и отсутствие скрытой отправки локальных данных"
+    },
+    {
+      "level": "ERROR",
+      "file": "TypeScript",
+      "message": "Проверка типов не пройдена"
+    },
+    {
+      "level": "REVIEW",
+      "file": "ESLint",
+      "message": "Остались замечания или ошибки ESLint"
+    },
+    {
+      "level": "HIGH",
+      "file": "npm dependencies",
+      "message": "Обнаружены критические или высокие уязвимости зависимостей"
+    }
+  ]
+}
