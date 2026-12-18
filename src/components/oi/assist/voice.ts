@@ -80,7 +80,13 @@ export function useDictation(onFinal: (text: string) => void, language: Dictatio
     };
     rec.current = r;
     setListening(true);
-    r.start();
+    try {
+      r.start();
+    } catch {
+      rec.current = null;
+      setListening(false);
+      setError('Microphone could not be started. Check browser support and permissions.');
+    }
   }, [language]);
 
   const stop = useCallback(() => { rec.current?.stop(); }, []);
