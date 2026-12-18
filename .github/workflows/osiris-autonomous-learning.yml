@@ -121,8 +121,6 @@ jobs:
 
       - name: Write run summary
         if: always()
-        env:
-          SUMMARY_FILE: ${{ github.step_summary }}
         run: |
           echo "## OSIRIS learning cycle" >> "$GITHUB_STEP_SUMMARY"
           if [ -f training-output/validation-report.json ]; then
