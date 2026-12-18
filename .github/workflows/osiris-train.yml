@@ -1,0 +1,73 @@
+name: OSIRIS Knowledge Training
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Optional training topic (leave empty for next curriculum topic)"
+        required: false
+        type: string
+  repository_dispatch:
+    types: [osiris-train]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: osiris-knowledge-training
+  cancel-in-progress: false
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run one OSIRIS training cycle
+        env:
+          OSIRIS_DISABLE_PROVIDER_FILE: "1"
+          TRAINING_TOPIC: ${{ inputs.topic }}
+          JARVIS_API_KEY: ${{ secrets.JARVIS_API_KEY }}
+          JARVIS_API_BASE: ${{ secrets.JARVIS_API_BASE }}
+          JARVIS_MODEL: ${{ secrets.JARVIS_MODEL }}
+          YANDEX_API_KEY: ${{ secrets.YANDEX_API_KEY }}
+          YANDEX_FOLDER_ID: ${{ secrets.YANDEX_FOLDER_ID }}
+        run: |
+          set -euo pipefail
+          mkdir -p training-output
+          DATA_FILE=".osiris_data/training_pairs_verified.jsonl"
+          BEFORE=0
+          if [ -f "$DATA_FILE" ]; then BEFORE=$(wc -l < "$DATA_FILE"); fi
+
+          if [ -n "${TRAINING_TOPIC:-}" ]; then
+            node tools/master-trainer.mjs --once --topic "$TRAINING_TOPIC"
+          else
+            node tools/master-trainer.mjs --once
+          fi
+
+          AFTER=0
+          if [ -f "$DATA_FILE" ]; then AFTER=$(wc -l < "$DATA_FILE"); fi
+          ADDED=$((AFTER - BEFORE))
+          echo "Training pairs added: $ADDED"
+          if [ "$ADDED" -gt 0 ]; then
+            tail -n "$ADDED" "$DATA_FILE" > training-output/new-training-pairs.jsonl
+          fi
+          echo "pairs_added=$ADDED" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Save newly generated training pairs
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: osiris-training-pairs-${{ github.run_number }}
+          path: training-output/new-training-pairs.jsonl
+          if-no-files-found: ignore
+          retention-days: 14
