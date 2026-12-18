@@ -6,7 +6,7 @@ import { NextResponse } from 'next/server';
  * Comprehensive coverage including all Russian, Chinese, and strategically important facilities
  */
 
-const NUCLEAR_FACILITIES = [
+export const NUCLEAR_FACILITIES = [
   // ═══ EUROPE ═══
   // Ukraine
   { id: 'nuc-ua-zaporizhzhia', name: 'Zaporizhzhia NPP', city: 'Enerhodar', country: 'Ukraine', lat: 47.5113, lng: 34.5861, status: 'Active Conflict Zone', reactors: 6, capacityMW: 5700, owner: 'Energoatom (Russian controlled)' },
