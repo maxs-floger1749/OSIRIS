@@ -1,8 +1,7 @@
 name: CI
 
-# Every pull request and every push to master is type-checked and tested
-# before it can reach the Docker image, and the shipped dependencies are
-# checked against known advisories.
+# Run unit tests independently of type-check so one failure never hides the other.
+# The shipped dependencies are also checked against known advisories.
 on:
   pull_request:
   push:
@@ -31,11 +30,11 @@ jobs:
 
       - run: npm ci
 
-      - name: Type-check
-        run: npx tsc --noEmit
-
       - name: Unit tests
         run: npx vitest run
+
+      - name: Type-check
+        run: npx tsc --noEmit
 
       # Production dependencies only: the dev tool chain (vitest, eslint)
       # never ships in the image.
