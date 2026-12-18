@@ -260,7 +260,7 @@ async function askAllTeachers(topic, webFindings) {
   const outputs = [];
 
   // Providers added via /providers UI
-  const hub = loadJson(PROVIDERS_FILE, []);
+  const hub = process.env.OSIRIS_DISABLE_PROVIDER_FILE === '1' ? [] : loadJson(PROVIDERS_FILE, []);
   if (Array.isArray(hub)) {
     for (const p of hub) {
       if (p?.enabled && p?.apiKey && p?.apiBase) {
