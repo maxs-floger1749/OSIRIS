@@ -65,7 +65,7 @@ const RASTER_TYPE = /^image\/(jpeg|pjpeg|png|gif|webp|avif|bmp)\s*(;|$)/i;
  * route answers on OSIRIS's own origin, so a page relayed through it would run
  * as OSIRIS and could read what visitors keep in its storage.
  */
-export function imageType(data: Buffer, declared: string): string | null {
+function imageType(data: Buffer, declared: string): string | null {
   if (RASTER_TYPE.test(declared)) return declared;
   const head = data.subarray(0, 12);
   if (head.length >= 3 && head[0] === 0xff && head[1] === 0xd8 && head[2] === 0xff) return 'image/jpeg';
