@@ -63,7 +63,6 @@ interface BrainState {
 const DATA_DIR = path.join(process.cwd(), '.osiris_data');
 const BRAIN_FILE = path.join(DATA_DIR, 'brain.json');
 const ALL_DATASET_FILE = path.join(DATA_DIR, 'training_pairs.jsonl');
-const VERIFIED_DATASET_FILE = path.join(DATA_DIR, 'training_pairs_verified.jsonl');
 const CANDIDATE_DATASET_FILE = path.join(DATA_DIR, 'training_pairs_candidates.jsonl');
 
 function loadBrain(): BrainState {
@@ -464,11 +463,13 @@ async function runCurriculumTraining(topic: string, state: BrainState): Promise<
     let added = 0;
     for (const item of items.slice(0, 8)) {
       if (typeof item.q !== 'string' || typeof item.a !== 'string' || !item.q.trim() || !item.a.trim()) continue;
+      const question = item.q.trim().slice(0, 2000);
+      const answer = item.a.trim().slice(0, 4000);
       const rec = {
         messages: [
           { role: 'system', content: 'Ты OSIRIS — автономный персональный ИИ-ассистент в стиле Джарвиса.' },
-          { role: 'user', content: String(item.q).trim() },
-          { role: 'assistant', content: String(item.a).trim() },
+          { role: 'user', content: question },
+          { role: 'assistant', content: answer },
         ],
         topic,
         teacher: teacherRes.source,
@@ -509,14 +510,12 @@ async function judgeAndLearnInBackground(entryId: string, userMsg: string, teach
     }
 
     let score = 0;
-    let lesson = '';
     if (rawJudge) {
       const m = rawJudge.match(/\{[\s\S]*\}/);
       if (m) {
         try {
-          const parsed = JSON.parse(m[0]) as { score?: unknown; lesson?: unknown };
+          const parsed = JSON.parse(m[0]) as { score?: unknown };
           if (typeof parsed.score === 'number') score = Math.max(1, Math.min(10, Math.round(parsed.score)));
-          if (typeof parsed.lesson === 'string') lesson = parsed.lesson.trim();
         } catch { /* keep default */ }
       }
     }
@@ -768,8 +767,8 @@ export async function POST(req: Request) {
     };
   }
 
-  // Self-learning trigger: if the AI doesn't know the answer, study Habr + Wikipedia RU,
-  // save the new facts to brain.json + verified dataset, queue topic, and retry answer!
+  // Optional network-assisted research is available only in explicitly selected cloud modes.
+  // Retrieved material remains unverified candidate data until a human reviews it.
   let autoLearned = false;
   if (webEnabled && allowsCloudFallback(mode) && (reply.source === 'local-fallback' || isUncertainReply(reply.text))) {
     const ruSources = await learnFromRuSources(message);
