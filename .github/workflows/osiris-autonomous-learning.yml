@@ -7,9 +7,9 @@ on:
       - '.github/workflows/osiris-autonomous-learning.yml'
       - 'tools/master-trainer.mjs'
   schedule:
-    # GitHub Actions uses UTC. One bounded learning cycle every hour.
-    # GitHub may delay scheduled runs during high load; this is not a real-time worker.
-    - cron: "23 * * * *"
+    # Fastest supported GitHub Actions schedule: one bounded cycle every 5 minutes.
+    # Scheduled starts can still be delayed by GitHub load and concurrency.
+    - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
       topic:
@@ -88,7 +88,7 @@ jobs:
                           raise ValueError("example exceeds size limit")
                       if len(q) < 8 or len(a) < 20:
                           raise ValueError("example too short")
-                      key = hashlib.sha256((re.sub(r"\s+", " ", q.lower()) + "\n" + re.sub(r"\s+", " ", a.lower())).encode()).hexdigest()
+                      key = hashlib.sha256((re.sub(r"\\s+", " ", q.lower()) + "\\n" + re.sub(r"\\s+", " ", a.lower())).encode()).hexdigest()
                       if key in seen:
                           raise ValueError("duplicate example")
                       seen.add(key)
@@ -104,7 +104,7 @@ jobs:
                   except Exception as exc:
                       rejected.append({"line": line_no, "reason": str(exc)})
 
-          out.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in accepted), encoding="utf-8")
+          out.write_text("".join(json.dumps(x, ensure_ascii=False) + "\\n" for x in accepted), encoding="utf-8")
           report.write_text(json.dumps({
               "accepted_candidates": len(accepted),
               "rejected": len(rejected),
@@ -112,7 +112,7 @@ jobs:
               "factual_verification": "NOT_PERFORMED",
               "weight_training": "NOT_PERFORMED",
               "note": "Candidates require independent review/evaluation before any model training."
-          }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          }, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
           print(f"Candidates: {len(accepted)}; rejected: {len(rejected)}")
           PY
 
