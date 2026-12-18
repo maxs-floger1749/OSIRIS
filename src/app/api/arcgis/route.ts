@@ -46,7 +46,7 @@ interface ServiceTarget {
 }
 
 /** A caller-supplied service URL, split and validated, or null if it is not one. */
-export function featureServiceTarget(service: string): ServiceTarget | null {
+function featureServiceTarget(service: string): ServiceTarget | null {
   let url: URL;
   try {
     url = new URL(service);
@@ -96,7 +96,7 @@ function unsupportedServiceKind(service: string): string | null {
 }
 
 /** Where a layer's features are asked for. */
-export const layerQueryUrl = (root: URL, layer: number): URL => {
+const layerQueryUrl = (root: URL, layer: number): URL => {
   const url = new URL(root.toString());
   url.pathname = `${root.pathname}/${layer}`;
   url.pathname += '/query';
