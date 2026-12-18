@@ -323,7 +323,7 @@ function buildSnapshot(now: number): string {
 }
 
 /** Test seam — forces the next GET to rebuild. */
-function clearMaritimeSnapshot(): void {
+export function clearMaritimeSnapshot(): void {
   delete globalForSnapshot.maritimeSnapshot;
 }
 
