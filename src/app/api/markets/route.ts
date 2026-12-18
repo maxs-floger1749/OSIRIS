@@ -14,7 +14,7 @@ import { cachedSource } from '@/lib/sourceCache';
  * on every call, so it only ever added a round-trip to a failing request.
  */
 
-export interface Quote {
+interface Quote {
   group: string;
   name: string;
   symbol: string;
@@ -40,7 +40,7 @@ export interface Quote {
 }
 
 /** Display name and section for every instrument we track. Exported: the chart route serves these and nothing else. */
-export const TICKERS: Array<{ symbol: string; name: string; group: string }> = [
+const TICKERS: Array<{ symbol: string; name: string; group: string }> = [
   { symbol: 'ES=F', name: 'S&P 500', group: 'indices' },
   { symbol: 'NQ=F', name: 'Nasdaq 100', group: 'indices' },
   { symbol: '^VIX', name: 'VIX', group: 'indices' },
@@ -102,7 +102,7 @@ function num(v: unknown): number | undefined {
   return typeof v === 'number' && Number.isFinite(v) ? r4(v) : undefined;
 }
 
-export async function fetchQuote(t: { symbol: string; name: string; group: string }): Promise<Quote | null> {
+async function fetchQuote(t: { symbol: string; name: string; group: string }): Promise<Quote | null> {
   try {
     const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(t.symbol)}?interval=1d&range=1mo`;
     const res = await fetch(url, {
@@ -203,7 +203,7 @@ async function fetchBatch(tickers: typeof TICKERS, into: Map<string, Quote>): Pr
  * runs against connections the first pass has already opened, which is exactly
  * what the symbols unlucky enough to be first in the list need.
  */
-export async function fetchAllQuotes(): Promise<Quote[]> {
+async function fetchAllQuotes(): Promise<Quote[]> {
   const fresh = new Map<string, Quote>();
 
   await fetchBatch(TICKERS, fresh);
@@ -224,7 +224,7 @@ export async function fetchAllQuotes(): Promise<Quote[]> {
  * failed refresh keeps serving the last good prices instead of blanking the
  * whole panel, which is what used to happen on a cold start.
  */
-export const getQuotes = cachedSource<Quote>('markets', fetchAllQuotes, 60_000);
+const getQuotes = cachedSource<Quote>('markets', fetchAllQuotes, 60_000);
 
 /** Chokepoint risk that has a direct read-through to the instruments above. */
 async function fetchScmAlerts(origin: string): Promise<string[]> {
@@ -252,7 +252,7 @@ async function fetchScmAlerts(origin: string): Promise<string[]> {
 }
 
 /** Fold the flat quote list back into the per-section shape the UI reads. */
-export function groupQuotes(quotes: Quote[]): Record<string, Record<string, Quote>> {
+function groupQuotes(quotes: Quote[]): Record<string, Record<string, Quote>> {
   const out: Record<string, Record<string, Quote>> = {
     indices: {}, stocks: {}, oil: {}, commodities: {}, crypto: {}, fx: {},
   };
