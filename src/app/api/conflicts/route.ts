@@ -166,7 +166,7 @@ function parsePointDataCSV(csv: string): ConflictEvent[] {
  * bare substring test let "war" match "warning", and a fallback on the zone's
  * name alone matched any story that named the country in passing.
  */
-export function matchZone(text: string): (typeof KNOWN_CONFLICTS)[number] | null {
+function matchZone(text: string): (typeof KNOWN_CONFLICTS)[number] | null {
   const words = new Set<string>();
   for (const w of text.toLowerCase().match(/[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*/gu) ?? []) {
     words.add(w);
