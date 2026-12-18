@@ -507,7 +507,7 @@ async function judgeAndLearnInBackground(entryId: string, userMsg: string, teach
       if (r && !('error' in r)) { studentName = r.source; rawJudge = r.text; }
     }
 
-    let score = 8;
+    let score = 0;
     let lesson = '';
     if (rawJudge) {
       const m = rawJudge.match(/\{[\s\S]*\}/);
@@ -531,28 +531,15 @@ async function judgeAndLearnInBackground(entryId: string, userMsg: string, teach
       score,
       ts: new Date().toISOString(),
     };
-    appendJsonl(ALL_DATASET_FILE, record);
+    appendJsonl(ALL_DATASET_FILE, { ...record, status: score >= 7 ? 'candidate' : 'unreviewed' });
+    if (score >= 7) appendJsonl(CANDIDATE_DATASET_FILE, { ...record, status: 'candidate' });
 
     const latest = loadBrain();
     latest.trainingPairs += 1;
-    if (score >= 7) {
-      appendJsonl(VERIFIED_DATASET_FILE, record);
-      latest.verifiedPairs += 1;
-      if (lesson && lesson.toUpperCase() !== 'NONE' && lesson.length > 5) {
-        latest.knowledge.push({
-          id: 'kn-' + Date.now(),
-          fact: lesson.slice(0, 200),
-          score,
-          teacher: teacherSource,
-          student: studentName,
-          createdAt: new Date().toISOString(),
-        });
-      }
-    }
     const target = latest.history.find((h) => h.id === entryId);
     if (target) {
       target.qualityScore = score;
-      target.learnedBy = score >= 7 ? `${studentName} (✓)` : `${studentName} (отсеяно)`;
+      target.learnedBy = score >= 7 ? `${studentName} (кандидат, нужна проверка)` : `${studentName} (не прошёл оценку)`;
     }
     saveBrain(latest);
   } catch { /* non-fatal */ }
@@ -698,7 +685,7 @@ export async function POST(req: Request) {
       role: 'assistant',
       text: res.text,
       source: res.source,
-      learnedBy: 'osiris-jarvis (датасет пополнен)',
+      learnedBy: 'кандидаты собраны, ожидают проверки',
       createdAt: new Date().toISOString(),
     };
     state.history.push(entry);
@@ -792,27 +779,19 @@ export async function POST(req: Request) {
       queueTopicForAutoLearning(message);
       for (const src of ruSources) {
         const fact = `${src.title}: ${src.snippet}`.slice(0, 200);
-        state.knowledge.push({
-          id: 'self-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-          fact,
-          score: 8,
-          teacher: 'ru-auto-learn',
-          student: 'osiris-jarvis',
-          createdAt: new Date().toISOString(),
-        });
-        appendJsonl(VERIFIED_DATASET_FILE, {
+        appendJsonl(CANDIDATE_DATASET_FILE, {
           messages: [
             { role: 'system', content: 'Ты OSIRIS — автономный персональный ИИ-ассистент в стиле Джарвиса.' },
             { role: 'user', content: message },
             { role: 'assistant', content: `${src.title}: ${src.snippet}` },
           ],
           teacher: 'ru-auto-learn',
-          score: 8,
+          score: 0,
+          status: 'candidate',
           url: src.url,
           ts: new Date().toISOString(),
         });
         state.trainingPairs += 1;
-        state.verifiedPairs += 1;
       }
 
       if (mode !== 'local') {
