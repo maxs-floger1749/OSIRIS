@@ -54,11 +54,10 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p .osiris_data training-output
-          if [ -n "${TRAINING_TOPIC:-}" ]; then
-            node tools/master-trainer.mjs --once --topic "$TRAINING_TOPIC"
-          else
-            node tools/master-trainer.mjs --once
-          fi
+          TOPICS=("TypeScript и Node.js" "Next.js и React" "Python и автоматизация" "Linux, Bash и Docker" "PostgreSQL и базы данных" "ИИ-агенты и RAG" "Информационная безопасность" "Продуктивность и планирование")
+          INDEX=$(( (GITHUB_RUN_NUMBER - 1) % ${#TOPICS[@]} ))
+          TOPIC="${TRAINING_TOPIC:-${TOPICS[$INDEX]}}"
+          node tools/master-trainer.mjs --once --topic "$TOPIC"
 
       - name: Validate candidate examples (not a factual verification)
         run: |
