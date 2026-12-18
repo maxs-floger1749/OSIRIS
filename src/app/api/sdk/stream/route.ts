@@ -24,7 +24,7 @@ if (!globalForSDK.sdkEntityStore) {
 export const dynamic = 'force-dynamic';
 
 /** Most entities sent in one update; the event says when there are more. */
-export const MAX_ENTITIES_PER_EVENT = 500;
+const MAX_ENTITIES_PER_EVENT = 500;
 
 export async function GET() {
   const encoder = new TextEncoder();
