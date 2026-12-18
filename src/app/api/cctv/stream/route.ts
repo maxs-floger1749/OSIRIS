@@ -46,7 +46,7 @@ const SEOUL_STREAM = /^https:\/\/(?:topiscctv\d+\.eseoul\.go\.kr|strm\d+\.spatic
 const WV_STREAM = /https:\/\/(vtc\d+\.roadsummary\.com)\/rtplive\/([A-Za-z0-9_-]+)\/playlist\.m3u8/g;
 
 /** A Mississippi site page → the wanted camera's stream, or the site's first if it was renamed. Exported for tests. */
-export function locateMississippi(html: string, cam: string): Located | null {
+function locateMississippi(html: string, cam: string): Located | null {
   const found = [...html.matchAll(MDOT_FRAME)];
   const m = found.find(f => f[3] === cam) ?? found[0];
   if (!m) return null;
@@ -58,13 +58,13 @@ export function locateMississippi(html: string, cam: string): Located | null {
 }
 
 /** A WV511 player page → that camera's own stream, never another's. Exported for tests. */
-export function locateWestVirginia(html: string, cam: string): Located | null {
+function locateWestVirginia(html: string, cam: string): Located | null {
   const m = [...html.matchAll(WV_STREAM)].find(f => f[2] === cam);
   return m ? { stream: m[0] } : null;
 }
 
 /** TOPIS's answer for one camera → that camera's own stream, never another's. Exported for tests. */
-export function locateSeoul(body: string, cam: string): Located | null {
+function locateSeoul(body: string, cam: string): Located | null {
   let rows: unknown;
   try {
     rows = (JSON.parse(body) as { rows?: unknown } | null)?.rows;
@@ -109,7 +109,7 @@ const SOURCES: Record<string, Source> = {
 const cache = new Map<string, { until: number; value: Located | null }>();
 
 /** For tests. */
-export const clearStreamCache = () => cache.clear();
+const clearStreamCache = () => cache.clear();
 
 async function locate(src: Source, site: string, cam: string, key: string): Promise<Located | null> {
   const hit = cache.get(key);
