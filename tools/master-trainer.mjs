@@ -411,7 +411,8 @@ async function runCycle(customTopic) {
         ],
         topic,
         teacher: f.source,
-        score: 8,
+        status: 'candidate',
+        score: 0,
         url: f.url,
         ts: new Date().toISOString(),
       };
