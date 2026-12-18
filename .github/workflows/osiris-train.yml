@@ -1,6 +1,9 @@
 name: OSIRIS Knowledge Training
 
 on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/osiris-train.yml]
   workflow_dispatch:
     inputs:
       topic:
