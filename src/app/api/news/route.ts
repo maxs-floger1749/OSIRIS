@@ -114,7 +114,7 @@ const KEYWORD_COORDS: Record<string, [number, number]> = {
  * analytical judgement. The matched terms now travel with the score so a
  * reader can see exactly what produced it.
  */
-export function scoreRisk(text: string): { score: number; matched: string[] } {
+function scoreRisk(text: string): { score: number; matched: string[] } {
   const matched = RISK_PATTERNS.filter(p => p.rx.test(text)).map(p => p.kw);
   return { score: Math.min(10, 1 + matched.length * 2), matched };
 }
@@ -126,7 +126,7 @@ export function scoreRisk(text: string): { score: number; matched: string[] } {
  * keyword match can support. Callers get the term that matched so the marker
  * can be labelled for what it is.
  */
-export function findCoords(text: string): { coords: [number, number]; anchor: string } | null {
+function findCoords(text: string): { coords: [number, number]; anchor: string } | null {
   const lower = text.toLowerCase();
   for (const [keyword, coords] of Object.entries(KEYWORD_COORDS)) {
     if (lower.includes(keyword)) return { coords, anchor: keyword };
@@ -135,20 +135,20 @@ export function findCoords(text: string): { coords: [number, number]; anchor: st
 }
 
 /** The newest posts inside the live window, newest last as Telegram orders them. */
-export function recentPosts(posts: TelegramPost[], now = Date.now()): TelegramPost[] {
+function recentPosts(posts: TelegramPost[], now = Date.now()): TelegramPost[] {
   return posts
     .filter(p => now - Date.parse(p.publishedAt) <= MAX_POST_AGE_MS)
     .slice(-POSTS_PER_CHANNEL);
 }
 
-export interface ChannelPost { post: TelegramPost; channel: Pick<Channel, 'handle' | 'name' | 'lean' | 'bloc'> }
+interface ChannelPost { post: TelegramPost; channel: Pick<Channel, 'handle' | 'name' | 'lean' | 'bloc'> }
 
 /**
  * Folds the same report posted by several channels into one story: the
  * earliest post leads and the others are listed as carrying it. Forwards are
  * the common case, so this records who carried a story, not who confirmed it.
  */
-export function mergeCrossPosts(posts: ChannelPost[]): { lead: ChannelPost; carriedBy: ChannelPost[] }[] {
+function mergeCrossPosts(posts: ChannelPost[]): { lead: ChannelPost; carriedBy: ChannelPost[] }[] {
   const byKey = new Map<string, ChannelPost[]>();
   for (const p of posts) {
     const fp = fingerprint(p.post.text);
@@ -188,7 +188,7 @@ const channelFeeds = TELEGRAM_CHANNELS.map(channel => ({
  * channels carrying one report do, and every consumer downstream — the cards,
  * the threads, the place lookup — needs no branch for where an item came from.
  */
-export function wirePost(item: RssItem, feed: Feed): TelegramPost {
+function wirePost(item: RssItem, feed: Feed): TelegramPost {
   const text = item.description && item.description !== item.title
     ? `${item.title}\n\n${item.description}`
     : item.title;
@@ -226,7 +226,7 @@ const wireFeeds = WIRE_FEEDS.map(feed => ({
   }, WIRE_TTL_MS),
 }));
 
-export interface RssItem { title: string; description: string; link: string; pubDate: string; source: string }
+interface RssItem { title: string; description: string; link: string; pubDate: string; source: string }
 
 function parseRSSItems(xml: string, sourceName: string): RssItem[] {
   const items: RssItem[] = [];
@@ -280,7 +280,7 @@ function assess(text: string) {
 const hashId = (s: string) => crypto.createHash('md5').update(s).digest('hex');
 
 /** How an item names where it came from: the channel, or the wire's own site. */
-export function sourceRef(channel: Channel): string {
+function sourceRef(channel: Channel): string {
   const wire = WIRE_FEEDS.find(f => f.handle === channel.handle);
   if (!wire) return `t.me/${channel.handle}`;
   try {
