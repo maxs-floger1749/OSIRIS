@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
+import { allowsCloudFallback, resolveJarvisMode } from '@/lib/jarvis/mode';
 
 interface MemoryItem {
   id: string;
@@ -669,8 +670,7 @@ export async function POST(req: Request) {
   if (!message) return NextResponse.json({ error: 'Пустое сообщение' }, { status: 400 });
   if (message.length > 8000) return NextResponse.json({ error: 'Сообщение слишком длинное (максимум 8000 символов)' }, { status: 413 });
 
-  const modeRaw = typeof body.mode === 'string' ? body.mode : 'local';
-  const mode = ['coop', 'ollama', 'api', 'local'].includes(modeRaw) ? modeRaw : 'local';
+  const mode = resolveJarvisMode(body.mode);
   const webEnabled = body.webSearch === true;
 
   const state = loadBrain();
@@ -728,7 +728,7 @@ export async function POST(req: Request) {
 
   // 3. Live weather context (passed naturally to the AI!)
   const weatherMatch = message.match(/(?:погода|weather)(?:\s+(?:в\s+)?([A-Za-zА-Яа-яЁё\- ]{2,30}))?/i);
-  if (mode !== 'local' && weatherMatch) {
+  if (webEnabled && mode !== 'local' && weatherMatch) {
     const city = (weatherMatch[1] || 'Москва').trim();
     const w = await fetchWeather(city);
     if (w) liveContext += `Живая погода (${city}): ${w}\n`;
@@ -753,7 +753,7 @@ export async function POST(req: Request) {
   if (mode === 'local' || mode === 'ollama' || mode === 'coop') {
     reply = await callOllama(messages);
   }
-  if (!reply && (mode === 'api' || mode === 'coop')) {
+  if (!reply && allowsCloudFallback(mode)) {
     const apiRes = await callCloudApi(messages);
     if (apiRes && 'error' in apiRes) lastApiError = apiRes.error;
     else if (apiRes) reply = apiRes;
@@ -771,7 +771,7 @@ export async function POST(req: Request) {
   // Self-learning trigger: if the AI doesn't know the answer, study Habr + Wikipedia RU,
   // save the new facts to brain.json + verified dataset, queue topic, and retry answer!
   let autoLearned = false;
-  if (mode !== 'local' && (reply.source === 'local-fallback' || isUncertainReply(reply.text))) {
+  if (webEnabled && allowsCloudFallback(mode) && (reply.source === 'local-fallback' || isUncertainReply(reply.text))) {
     const ruSources = await learnFromRuSources(message);
     if (ruSources.length > 0) {
       autoLearned = true;
