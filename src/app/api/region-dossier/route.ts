@@ -21,7 +21,7 @@ interface NamedPlace { city: string; state: string; country: string; countryCode
 /** The place list is GeoNames', under CC BY 4.0, which asks to be credited. */
 const ATTRIBUTION = 'Places © GeoNames (CC BY 4.0)';
 
-function placeAt(lat: number, lng: number): NamedPlace | null {
+export function placeAt(lat: number, lng: number): NamedPlace | null {
   const t = nearestTown(serverPlaces(), lat, lng);
   return t ? { city: t.name, state: t.region, country: t.country, countryCode: t.countryCode } : null;
 }
@@ -43,7 +43,7 @@ const WD_TIMEOUT_MS = 8000;
 /** Qualifier: the date a statement stopped being true. */
 const ENDED = 'P582';
 
-interface WdStatement {
+export interface WdStatement {
   rank?: string;
   qualifiers?: { property: { id: string } }[];
   value?: { content?: unknown };
@@ -51,16 +51,16 @@ interface WdStatement {
 type WdStatements = Record<string, WdStatement[]>;
 
 /** The statements that still hold — a president who left office is not the president. */
-const stillHolding = (list: WdStatement[] = []) =>
+export const stillHolding = (list: WdStatement[] = []) =>
   list.filter(s => !s.qualifiers?.some(q => q.property.id === ENDED));
 
 /** The one that holds now: Wikidata's own preferred rank, else one that has not ended. */
-const current = (list?: WdStatement[]): WdStatement | undefined =>
+export const current = (list?: WdStatement[]): WdStatement | undefined =>
   list?.find(s => s.rank === 'preferred') ?? stillHolding(list)[0] ?? list?.[0];
 
 /** A statement points at another item by id, or carries a quantity. */
-const itemId = (s?: WdStatement): string => (typeof s?.value?.content === 'string' ? s.value.content : '');
-const amountOf = (s?: WdStatement): number | undefined => {
+export const itemId = (s?: WdStatement): string => (typeof s?.value?.content === 'string' ? s.value.content : '');
+export const amountOf = (s?: WdStatement): number | undefined => {
   const raw = (s?.value?.content as { amount?: string } | undefined)?.amount;
   const n = raw === undefined ? NaN : Number(raw);
   return Number.isFinite(n) ? n : undefined;
