@@ -24,6 +24,14 @@ interface Recognition {
   abort(): void;
 }
 type RecognitionCtor = new () => Recognition;
+export type DictationLanguage = 'auto' | 'ru' | 'en';
+
+/** Resolve a speech-recognition locale without guessing based on the transcript. */
+export function dictationLocale(preference: DictationLanguage, browserLanguage = ''): 'ru-RU' | 'en-GB' {
+  if (preference === 'ru') return 'ru-RU';
+  if (preference === 'en') return 'en-GB';
+  return browserLanguage.toLowerCase().startsWith('en') ? 'en-GB' : 'ru-RU';
+}
 
 function recognitionCtor(): RecognitionCtor | null {
   if (typeof window === 'undefined') return null;
@@ -32,7 +40,7 @@ function recognitionCtor(): RecognitionCtor | null {
 }
 
 /** Speech to text: what is being heard as it is heard, and the final words once the speaker stops. */
-export function useDictation(onFinal: (text: string) => void) {
+export function useDictation(onFinal: (text: string) => void, language: DictationLanguage = 'auto') {
   const [supported] = useState(() => recognitionCtor() !== null);
   const [listening, setListening] = useState(false);
   const [heard, setHeard] = useState('');
@@ -47,9 +55,7 @@ export function useDictation(onFinal: (text: string) => void) {
     const Ctor = recognitionCtor();
     if (!Ctor || rec.current) return;
     const r = new Ctor();
-    const browserLanguage = (navigator.language || '').toLowerCase();
-    // Russian is the product's default language; English dictation uses UK English.
-    r.lang = browserLanguage.startsWith('en') ? 'en-GB' : 'ru-RU';
+    r.lang = dictationLocale(language, navigator.language || '');
     r.interimResults = true;
     r.continuous = false;
     finalRef.current = '';
@@ -75,7 +81,7 @@ export function useDictation(onFinal: (text: string) => void) {
     rec.current = r;
     setListening(true);
     r.start();
-  }, []);
+  }, [language]);
 
   const stop = useCallback(() => { rec.current?.stop(); }, []);
 
