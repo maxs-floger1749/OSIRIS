@@ -1,0 +1,138 @@
+name: OSIRIS Autonomous Learning
+
+on:
+  schedule:
+    # GitHub Actions uses UTC. Runs four times per day.
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Optional topic for this learning cycle"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: osiris-autonomous-learning
+  cancel-in-progress: false
+
+jobs:
+  collect-and-validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout only the trainer (never check out OSIRIS private data)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            tools/master-trainer.mjs
+          sparse-checkout-cone-mode: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Collect one knowledge cycle
+        env:
+          OSIRIS_DISABLE_PROVIDER_FILE: "1"
+          TRAINING_TOPIC: ${{ inputs.topic }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          JARVIS_API_KEY: ${{ secrets.JARVIS_API_KEY }}
+          JARVIS_API_BASE: ${{ secrets.JARVIS_API_BASE }}
+          JARVIS_MODEL: ${{ secrets.JARVIS_MODEL }}
+          YANDEX_API_KEY: ${{ secrets.YANDEX_API_KEY }}
+          YANDEX_FOLDER_ID: ${{ secrets.YANDEX_FOLDER_ID }}
+        run: |
+          set -euo pipefail
+          mkdir -p .osiris_data training-output
+          if [ -n "${TRAINING_TOPIC:-}" ]; then
+            node tools/master-trainer.mjs --once --topic "$TRAINING_TOPIC"
+          else
+            node tools/master-trainer.mjs --once
+          fi
+
+      - name: Validate candidate examples (not a factual verification)
+        run: |
+          python3 - <<'PY'
+          import json, re, hashlib
+          from pathlib import Path
+
+          source = Path(".osiris_data/training_pairs.jsonl")
+          out = Path("training-output/candidate-pairs.jsonl")
+          report = Path("training-output/validation-report.json")
+          accepted, rejected, seen = [], [], set()
+
+          if source.exists():
+              for line_no, raw in enumerate(source.read_text(encoding="utf-8").splitlines(), 1):
+                  if not raw.strip():
+                      continue
+                  try:
+                      obj = json.loads(raw)
+                      msgs = obj.get("messages", [])
+                      if not isinstance(msgs, list) or len(msgs) < 3:
+                          raise ValueError("invalid messages structure")
+                      q = str(msgs[1].get("content", "")).strip()
+                      a = str(msgs[2].get("content", "")).strip()
+                      if not q or not a:
+                          raise ValueError("empty question or answer")
+                      if len(q) > 4000 or len(a) > 12000:
+                          raise ValueError("example exceeds size limit")
+                      if len(q) < 8 or len(a) < 20:
+                          raise ValueError("example too short")
+                      key = hashlib.sha256((re.sub(r"\s+", " ", q.lower()) + "\n" + re.sub(r"\s+", " ", a.lower())).encode()).hexdigest()
+                      if key in seen:
+                          raise ValueError("duplicate example")
+                      seen.add(key)
+                      accepted.append({
+                          "status": "candidate",
+                          "question": q,
+                          "answer": a,
+                          "topic": str(obj.get("topic", "")),
+                          "teacher": str(obj.get("teacher", "unknown")),
+                          "source_url": str(obj.get("url", "")),
+                          "created_at": str(obj.get("ts", "")),
+                      })
+                  except Exception as exc:
+                      rejected.append({"line": line_no, "reason": str(exc)})
+
+          out.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in accepted), encoding="utf-8")
+          report.write_text(json.dumps({
+              "accepted_candidates": len(accepted),
+              "rejected": len(rejected),
+              "rejection_details": rejected,
+              "factual_verification": "NOT_PERFORMED",
+              "weight_training": "NOT_PERFORMED",
+              "note": "Candidates require independent review/evaluation before any model training."
+          }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(f"Candidates: {len(accepted)}; rejected: {len(rejected)}")
+          PY
+
+      - name: Upload learning cycle report and candidates
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: osiris-learning-cycle-${{ github.run_number }}
+          path: training-output/
+          if-no-files-found: warn
+          retention-days: 90
+
+      - name: Write run summary
+        if: always()
+        run: |
+          echo "## OSIRIS learning cycle" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f training-output/validation-report.json ]; then
+            python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          d = json.load(open("training-output/validation-report.json", encoding="utf-8"))
+          print(f"- Candidate examples: {d['accepted_candidates']}")
+          print(f"- Rejected: {d['rejected']}")
+          print("- Fact checking: not performed")
+          print("- Model weight training: not performed")
+          PY
+          else
+            echo "No candidate report was produced; inspect previous steps." >> "$GITHUB_STEP_SUMMARY"
+          fi
