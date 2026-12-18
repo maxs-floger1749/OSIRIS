@@ -1,4 +1,4 @@
-name: OSIRIS Autonomous Learning
+name: OSIRIS Local Knowledge Lab
 
 on:
   push:
@@ -7,12 +7,12 @@ on:
       - '.github/workflows/osiris-autonomous-learning.yml'
       - 'tools/master-trainer.mjs'
   schedule:
-    # GitHub Actions uses UTC. Runs four times per day.
+    # GitHub Actions uses UTC. Runs four local-inference candidate cycles per day.
     - cron: "17 */6 * * *"
   workflow_dispatch:
     inputs:
       topic:
-        description: "Optional topic for this learning cycle"
+        description: "Optional topic for this local knowledge cycle"
         required: false
         type: string
 
@@ -20,13 +20,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: osiris-autonomous-learning
+  group: osiris-local-knowledge-lab
   cancel-in-progress: false
 
 jobs:
   collect-and-validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - name: Checkout only the trainer (never check out OSIRIS private data)
         uses: actions/checkout@v4
@@ -41,16 +41,32 @@ jobs:
         with:
           node-version: 22
 
-      - name: Collect one knowledge cycle
+      - name: Cache the local inference model
+        uses: actions/cache@v4
+        with:
+          path: ~/.ollama/models
+          key: osiris-ollama-qwen2.5-1.5b-v1
+
+      - name: Start local Ollama and load the CPU model
+        run: |
+          set -euo pipefail
+          curl -fsSL https://ollama.com/install.sh | sh
+          nohup ollama serve >/tmp/osiris-ollama.log 2>&1 &
+          for attempt in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:11434/api/tags >/dev/null; then
+              break
+            fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:11434/api/tags >/dev/null
+          ollama pull qwen2.5:1.5b
+
+      - name: Collect one local-only knowledge cycle
         env:
-          OSIRIS_DISABLE_PROVIDER_FILE: "1"
+          OSIRIS_LOCAL_ONLY: "1"
+          OLLAMA_URL: http://127.0.0.1:11434
+          OLLAMA_MODEL: qwen2.5:1.5b
           TRAINING_TOPIC: ${{ inputs.topic }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          JARVIS_API_KEY: ${{ secrets.JARVIS_API_KEY }}
-          JARVIS_API_BASE: ${{ secrets.JARVIS_API_BASE }}
-          JARVIS_MODEL: ${{ secrets.JARVIS_MODEL }}
-          YANDEX_API_KEY: ${{ secrets.YANDEX_API_KEY }}
-          YANDEX_FOLDER_ID: ${{ secrets.YANDEX_FOLDER_ID }}
         run: |
           set -euo pipefail
           mkdir -p .osiris_data training-output
@@ -87,7 +103,7 @@ jobs:
                           raise ValueError("example exceeds size limit")
                       if len(q) < 8 or len(a) < 20:
                           raise ValueError("example too short")
-                      key = hashlib.sha256((re.sub(r"\s+", " ", q.lower()) + "\n" + re.sub(r"\s+", " ", a.lower())).encode()).hexdigest()
+                      key = hashlib.sha256((re.sub(r"\\s+", " ", q.lower()) + "\\n" + re.sub(r"\\s+", " ", a.lower())).encode()).hexdigest()
                       if key in seen:
                           raise ValueError("duplicate example")
                       seen.add(key)
@@ -103,23 +119,24 @@ jobs:
                   except Exception as exc:
                       rejected.append({"line": line_no, "reason": str(exc)})
 
-          out.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in accepted), encoding="utf-8")
+          out.write_text("".join(json.dumps(x, ensure_ascii=False) + "\\n" for x in accepted), encoding="utf-8")
           report.write_text(json.dumps({
               "accepted_candidates": len(accepted),
               "rejected": len(rejected),
               "rejection_details": rejected,
+              "inference": "LOCAL_OLLAMA_NO_AI_API",
               "factual_verification": "NOT_PERFORMED",
               "weight_training": "NOT_PERFORMED",
-              "note": "Candidates require independent review/evaluation before any model training."
-          }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+              "note": "Local model generated candidates only. Human review is required before training."
+          }, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
           print(f"Candidates: {len(accepted)}; rejected: {len(rejected)}")
           PY
 
-      - name: Upload learning cycle report and candidates
+      - name: Upload local candidate report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: osiris-learning-cycle-${{ github.run_number }}
+          name: osiris-local-knowledge-cycle-${{ github.run_number }}
           path: training-output/
           if-no-files-found: warn
           retention-days: 90
@@ -127,13 +144,14 @@ jobs:
       - name: Write run summary
         if: always()
         run: |
-          echo "## OSIRIS learning cycle" >> "$GITHUB_STEP_SUMMARY"
+          echo "## OSIRIS local knowledge cycle" >> "$GITHUB_STEP_SUMMARY"
           if [ -f training-output/validation-report.json ]; then
             python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
           import json
           d = json.load(open("training-output/validation-report.json", encoding="utf-8"))
           print(f"- Candidate examples: {d['accepted_candidates']}")
           print(f"- Rejected: {d['rejected']}")
+          print("- Inference: local Ollama; no AI API keys")
           print("- Fact checking: not performed")
           print("- Model weight training: not performed")
           PY
