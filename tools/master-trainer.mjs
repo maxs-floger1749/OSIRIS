@@ -199,6 +199,44 @@ async function callOpenAiTeacher(name, apiBase, model, apiKey, messages) {
   }
 }
 
+async function callGeminiTeacher(messages) {
+  const key = (process.env.GEMINI_API_KEY || '').trim();
+  if (!key) return null;
+  const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+  try {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+    const r = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+      body: JSON.stringify({
+        contents: messages.filter((m) => m.role !== 'system')
+          .map((m) => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })),
+        systemInstruction: { parts: [{ text: messages.find((m) => m.role === 'system')?.content || '' }] },
+        generationConfig: {
+          temperature: 0.3,
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: 'ARRAY',
+            items: { type: 'OBJECT', properties: {
+              q: { type: 'STRING' }, a: { type: 'STRING' }, fact: { type: 'STRING' }
+            }, required: ['q', 'a', 'fact'] }
+          }
+        }
+      })
+    });
+    if (!r.ok) {
+      log(`Gemini: HTTP ${r.status}`);
+      return null;
+    }
+    const d = await r.json();
+    const text = d?.candidates?.[0]?.content?.parts?.map((part) => part.text || '').join('').trim();
+    return text ? { source: `gemini:${model}`, text } : null;
+  } catch (e) {
+    log(`Gemini: ошибка (${e.message})`);
+    return null;
+  }
+}
+
 async function callYandexGptTeacher(messages) {
   const key = (process.env.YANDEX_API_KEY || '').trim();
   const folder = (process.env.YANDEX_FOLDER_ID || '').trim();
@@ -258,6 +296,10 @@ async function askAllTeachers(topic, webFindings) {
   ];
 
   const outputs = [];
+
+  // Primary teacher: Google Gemini Developer API (key supplied via GitHub Secret).
+  const gemini = await callGeminiTeacher(messages);
+  if (gemini) outputs.push(gemini);
 
   // Providers added via /providers UI
   const hub = process.env.OSIRIS_DISABLE_PROVIDER_FILE === '1' ? [] : loadJson(PROVIDERS_FILE, []);
@@ -336,17 +378,17 @@ async function runCycle(customTopic) {
         ],
         topic,
         teacher: out.source,
-        score: 9,
+        status: 'candidate',
+        score: 0,
         ts: new Date().toISOString(),
       };
       fs.appendFileSync(ALL_FILE, JSON.stringify(rec) + '\n', 'utf8');
-      fs.appendFileSync(VERIFIED_FILE, JSON.stringify(rec) + '\n', 'utf8');
       brain.trainingPairs = (brain.trainingPairs || 0) + 1;
-      brain.verifiedPairs = (brain.verifiedPairs || 0) + 1;
       brain.knowledge.push({
         id: `mt-${Date.now()}-${added}`,
         fact,
-        score: 9,
+        status: 'candidate',
+        score: 0,
         teacher: out.source,
         student: 'osiris-jarvis',
         createdAt: new Date().toISOString(),
@@ -374,13 +416,12 @@ async function runCycle(customTopic) {
         ts: new Date().toISOString(),
       };
       fs.appendFileSync(ALL_FILE, JSON.stringify(rec) + '\n', 'utf8');
-      fs.appendFileSync(VERIFIED_FILE, JSON.stringify(rec) + '\n', 'utf8');
       brain.trainingPairs = (brain.trainingPairs || 0) + 1;
-      brain.verifiedPairs = (brain.verifiedPairs || 0) + 1;
       brain.knowledge.push({
         id: `mtw-${Date.now()}-${added}`,
         fact,
-        score: 8,
+        status: 'candidate',
+        score: 0,
         teacher: f.source,
         student: 'osiris-jarvis',
         createdAt: new Date().toISOString(),
@@ -391,7 +432,7 @@ async function runCycle(customTopic) {
 
   if (brain.knowledge.length > 350) brain.knowledge = brain.knowledge.slice(-350);
   saveJson(BRAIN_FILE, brain);
-  log(`Итог цикла: +${added} новых проверенных пар (всего ≥7/10: ${brain.verifiedPairs}).`);
+  log(`Итог цикла: +${added} новых кандидатов для проверки; подтверждение фактов и обучение весов не выполнялись.`);
 
   // Rebuild local Ollama model automatically if present
   const trainScript = path.join(ROOT, 'tools/train-ollama-from-dataset.sh');
