@@ -16,8 +16,6 @@ interface ProviderRecord {
 const DATA_DIR = path.join(process.cwd(), '.osiris_data');
 const PROVIDERS_FILE = path.join(DATA_DIR, 'providers.json');
 const BRAIN_FILE = path.join(DATA_DIR, 'brain.json');
-const ALL_FILE = path.join(DATA_DIR, 'training_pairs.jsonl');
-const VERIFIED_FILE = path.join(DATA_DIR, 'training_pairs_verified.jsonl');
 const CANDIDATE_FILE = path.join(DATA_DIR, 'training_pairs_candidates.jsonl');
 
 function loadProviders(): ProviderRecord[] {
