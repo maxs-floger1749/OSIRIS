@@ -16,7 +16,7 @@ import { TICKERS } from '../route';
  * month, the same convention the trading tools use. Do not case-fold the query
  * parameter — it would collapse the two.
  */
-export const RANGES: Record<string, { interval: string; range: string }> = {
+const RANGES: Record<string, { interval: string; range: string }> = {
   '1m': { interval: '1m', range: '1d' },
   '15m': { interval: '15m', range: '2d' },
   '24H': { interval: '5m', range: '1d' },
@@ -42,7 +42,7 @@ const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
  * Yahoo pads its series with nulls wherever a bar has no trade. A candle with
  * a missing leg cannot be drawn, so drop it rather than invent a value.
  */
-export function parseCandles(result: unknown): Candle[] {
+function parseCandles(result: unknown): Candle[] {
   const r = result as {
     timestamp?: number[];
     indicators?: { quote?: Array<{ open?: (number | null)[]; high?: (number | null)[]; low?: (number | null)[]; close?: (number | null)[]; volume?: (number | null)[] }> };
