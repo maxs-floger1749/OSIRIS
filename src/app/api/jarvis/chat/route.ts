@@ -63,6 +63,7 @@ const DATA_DIR = path.join(process.cwd(), '.osiris_data');
 const BRAIN_FILE = path.join(DATA_DIR, 'brain.json');
 const ALL_DATASET_FILE = path.join(DATA_DIR, 'training_pairs.jsonl');
 const VERIFIED_DATASET_FILE = path.join(DATA_DIR, 'training_pairs_verified.jsonl');
+const CANDIDATE_DATASET_FILE = path.join(DATA_DIR, 'training_pairs_candidates.jsonl');
 
 function loadBrain(): BrainState {
   try {
@@ -445,7 +446,7 @@ async function runCurriculumTraining(topic: string, state: BrainState): Promise<
     { role: 'user', content: `Тема обучения: ${topic}` },
   ];
 
-  const teacherRes = (await callCloudApi(prompt, 55000)) || (await callOllama(prompt, 60000));
+  const teacherRes = await callOllama(prompt, 60000);
   if (!teacherRes || 'error' in teacherRes) {
     return {
       text: `Не удалось запустить обучение по теме «${topic}»: учитель-ИИ сейчас недоступен.`,
@@ -461,8 +462,8 @@ async function runCurriculumTraining(topic: string, state: BrainState): Promise<
   try {
     const items = JSON.parse(jsonMatch[0]) as Array<{ q?: string; a?: string; fact?: string }>;
     let added = 0;
-    for (const item of items) {
-      if (!item.q || !item.a) continue;
+    for (const item of items.slice(0, 8)) {
+      if (typeof item.q !== 'string' || typeof item.a !== 'string' || !item.q.trim() || !item.a.trim()) continue;
       const rec = {
         messages: [
           { role: 'system', content: 'Ты OSIRIS — автономный персональный ИИ-ассистент в стиле Джарвиса.' },
@@ -471,27 +472,16 @@ async function runCurriculumTraining(topic: string, state: BrainState): Promise<
         ],
         topic,
         teacher: teacherRes.source,
-        score: 9,
+        score: 0,
+        status: 'candidate',
         ts: new Date().toISOString(),
       };
-      appendJsonl(ALL_DATASET_FILE, rec);
-      appendJsonl(VERIFIED_DATASET_FILE, rec);
+      appendJsonl(CANDIDATE_DATASET_FILE, rec);
       state.trainingPairs += 1;
-      state.verifiedPairs += 1;
-      if (item.fact) {
-        state.knowledge.push({
-          id: 'kn-' + Date.now() + '-' + added,
-          fact: String(item.fact).trim().slice(0, 180),
-          score: 9,
-          teacher: teacherRes.source,
-          student: 'osiris-jarvis',
-          createdAt: new Date().toISOString(),
-        });
-      }
       added += 1;
     }
     return {
-      text: `Обучил датасет твоей локальной ИИ по теме «${topic}».\n• Добавлено проверенных пар: ${added}\n• Всего проверенных пар в датасете: ${state.verifiedPairs}\n• Записей в общем опыте: ${state.knowledge.length}\n\nНа VPS/ПК выполни \`bash tools/train-ollama-from-dataset.sh\`, чтобы вшить эти знания в модель \`osiris-jarvis\`.`,
+      text: `Подготовил кандидатов для будущей проверки по теме «${topic}».\n• Новых кандидатов: ${added}\n• Проверенных пар: ${state.verifiedPairs}\n• Весы модели не менялись. Кандидаты не считаются обучением и не попали в проверенный датасет.`,
       source: teacherRes.source,
     };
   } catch {
@@ -692,9 +682,9 @@ export async function POST(req: Request) {
   const message = typeof body.message === 'string' ? body.message.trim() : '';
   if (!message) return NextResponse.json({ error: 'Пустое сообщение' }, { status: 400 });
 
-  const modeRaw = typeof body.mode === 'string' ? body.mode : process.env.JARVIS_BRAIN_MODE || 'coop';
+  const modeRaw = typeof body.mode === 'string' ? body.mode : 'local';
   const mode = ['coop', 'ollama', 'api', 'local'].includes(modeRaw) ? modeRaw : 'coop';
-  const webEnabled = body.webSearch !== false;
+  const webEnabled = body.webSearch === true;
 
   const state = loadBrain();
   state.history.push({ id: 'u-' + Date.now(), role: 'user', text: message, source: 'user', createdAt: new Date().toISOString() });
@@ -751,7 +741,7 @@ export async function POST(req: Request) {
 
   // 3. Live weather context (passed naturally to the AI!)
   const weatherMatch = message.match(/(?:погода|weather)(?:\s+(?:в\s+)?([A-Za-zА-Яа-яЁё\- ]{2,30}))?/i);
-  if (weatherMatch) {
+  if (mode !== 'local' && weatherMatch) {
     const city = (weatherMatch[1] || 'Москва').trim();
     const w = await fetchWeather(city);
     if (w) liveContext += `Живая погода (${city}): ${w}\n`;
@@ -773,15 +763,13 @@ export async function POST(req: Request) {
   let reply: { text: string; source: string } | null = null;
   let lastApiError: string | null = null;
 
-  if (mode !== 'local') {
-    if (mode === 'ollama' || mode === 'coop') {
-      reply = await callOllama(messages);
-    }
-    if (!reply && (mode === 'api' || mode === 'coop')) {
-      const apiRes = await callCloudApi(messages);
-      if (apiRes && 'error' in apiRes) lastApiError = apiRes.error;
-      else if (apiRes) reply = apiRes;
-    }
+  if (mode === 'local' || mode === 'ollama' || mode === 'coop') {
+    reply = await callOllama(messages);
+  }
+  if (!reply && (mode === 'api' || mode === 'coop')) {
+    const apiRes = await callCloudApi(messages);
+    if (apiRes && 'error' in apiRes) lastApiError = apiRes.error;
+    else if (apiRes) reply = apiRes;
   }
 
   if (!reply) {
@@ -796,7 +784,7 @@ export async function POST(req: Request) {
   // Self-learning trigger: if the AI doesn't know the answer, study Habr + Wikipedia RU,
   // save the new facts to brain.json + verified dataset, queue topic, and retry answer!
   let autoLearned = false;
-  if (reply.source === 'local-fallback' || isUncertainReply(reply.text)) {
+  if (mode !== 'local' && (reply.source === 'local-fallback' || isUncertainReply(reply.text))) {
     const ruSources = await learnFromRuSources(message);
     if (ruSources.length > 0) {
       autoLearned = true;
