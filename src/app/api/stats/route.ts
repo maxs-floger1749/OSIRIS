@@ -33,7 +33,7 @@ let snapshot: Snapshot | undefined;
 let inflight: Promise<Snapshot> | undefined;
 
 /** Test hook, mirroring clearMaritimeSnapshot. */
-function clearStatsSnapshot() {
+export function clearStatsSnapshot() {
   snapshot = undefined;
   inflight = undefined;
 }
