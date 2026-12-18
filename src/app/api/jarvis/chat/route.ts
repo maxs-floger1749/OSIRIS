@@ -433,9 +433,8 @@ async function callCloudApi(
   }
 }
 
-// Active Teacher -> Student training generator:
-// "обучи мою ии: <тема>" asks the teacher LLM to generate 8 verified Russian Q/A pairs
-// saved directly into training_pairs_verified.jsonl + shared knowledge.
+// Local candidate generator: Ollama creates examples for later human review.
+// Generated examples are never marked verified and never change model weights.
 async function runCurriculumTraining(topic: string, state: BrainState): Promise<{ text: string; source: string }> {
   const prompt = [
     {
@@ -681,9 +680,10 @@ export async function POST(req: Request) {
 
   const message = typeof body.message === 'string' ? body.message.trim() : '';
   if (!message) return NextResponse.json({ error: 'Пустое сообщение' }, { status: 400 });
+  if (message.length > 8000) return NextResponse.json({ error: 'Сообщение слишком длинное (максимум 8000 символов)' }, { status: 413 });
 
   const modeRaw = typeof body.mode === 'string' ? body.mode : 'local';
-  const mode = ['coop', 'ollama', 'api', 'local'].includes(modeRaw) ? modeRaw : 'coop';
+  const mode = ['coop', 'ollama', 'api', 'local'].includes(modeRaw) ? modeRaw : 'local';
   const webEnabled = body.webSearch === true;
 
   const state = loadBrain();
@@ -776,7 +776,7 @@ export async function POST(req: Request) {
     reply = {
       text: lastApiError
         ? `Не удалось связаться с ИИ (${lastApiError}).\n\nЛокальные данные:\n${getSystemSnapshot(state)}${liveContext ? '\n' + liveContext : ''}`
-        : `Локальный ИИ (Ollama) сейчас не запущен, API-ключ не задан.\n\nЖивые данные:\n${getSystemSnapshot(state)}${liveContext ? '\n' + liveContext : ''}`,
+         : `Локальная модель Ollama сейчас недоступна. Запусти Ollama и загрузи модель, затем повтори запрос.\n\nЛокальные данные:\n${getSystemSnapshot(state)}${liveContext ? '\n' + liveContext : ''}`,
       source: 'local-fallback',
     };
   }
