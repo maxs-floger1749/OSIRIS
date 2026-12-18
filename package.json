@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "predev": "node tools/prepare-map-worker.mjs",
-    "dev": "next dev --webpack",
+    "dev": "node tools/start-osiris.mjs",
     "prebuild": "node tools/prepare-map-worker.mjs",
     "build": "next build",
     "start": "next start",
