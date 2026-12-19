@@ -3,6 +3,7 @@ import { IntelligenceOrchestrator } from '../core/orchestrator';
 import { ToolRegistry } from '../core/tool-registry';
 import { HeartbeatEngine } from '../core/heartbeat';
 import { LlmFreelanceWorker, LlmTaskPlanner } from '../core/llm-planner';
+import { OllamaTaskPlanner, RoutedTaskPlanner, type PlannerMode } from '../core/routed-task-planner';
 import { SelfImprovementEngine, type DevSandboxRunner } from '../self/improvement-engine';
 import { FreelanceAutonomousAgent, type FreelanceSourceAdapter } from '../automation/freelance-agent';
 import {
@@ -44,7 +45,13 @@ export function createOsirisRuntime(cfg: OsirisRuntimeConfig) {
     },
   });
 
-  const planner = new LlmTaskPlanner(registry, { apiKey: cfg.geminiApiKey });
+  const configuredMode = process.env.OSIRIS_INTELLIGENCE_MODE;
+  const plannerMode: PlannerMode = configuredMode === 'api' || configuredMode === 'coop' || configuredMode === 'ollama'
+    ? configuredMode
+    : 'local';
+  const localPlanner = new OllamaTaskPlanner(registry);
+  const cloudPlanner = cfg.geminiApiKey ? new LlmTaskPlanner(registry, { apiKey: cfg.geminiApiKey }) : undefined;
+  const planner = new RoutedTaskPlanner(plannerMode, localPlanner, cloudPlanner);
   const orchestrator = new IntelligenceOrchestrator(taskStore, registry, planner, syncPublisher);
   const selfImprovement = new SelfImprovementEngine();
   const freelanceWorker = new LlmFreelanceWorker({ apiKey: cfg.geminiApiKey });
