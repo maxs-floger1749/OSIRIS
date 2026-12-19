@@ -21,8 +21,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
-      - name: Checkout reviewed source and dataset
+      - name: Checkout only reviewed training inputs (exclude private data)
         uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            training/approved
+            tools
+          sparse-checkout-cone-mode: true
       - name: Validate training budget
         env:
           MAX_STEPS: ${{ inputs.max_steps }}
