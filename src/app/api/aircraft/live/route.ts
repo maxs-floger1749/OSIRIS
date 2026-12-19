@@ -60,7 +60,7 @@ interface ReadsbAircraft {
 const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 
 /** A readsb-style aircraft record (adsb.lol and adsb.fi both answer in this shape) as a fix. */
-function fixFromReadsb(a: ReadsbAircraft, now: number, source: string): LiveFix | null {
+export function fixFromReadsb(a: ReadsbAircraft, now: number, source: string): LiveFix | null {
   const lat = num(a.lat) ?? num(a.lastPosition?.lat);
   const lng = num(a.lon) ?? num(a.lastPosition?.lon);
   if (lat === null || lng === null || !a.hex) return null;
