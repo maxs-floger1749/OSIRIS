@@ -40,6 +40,7 @@ describe('PostgresTaskStore', () => {
       prompt: 'Тест',
       status: 'queued',
       budget: { maxSteps: 5, maxToolCallsPerStep: 2, maxTotalTokens: 10000, timeoutMs: 30000, maxExternalRequests: 5 },
+      grantedScopes: [],
       steps: [],
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
