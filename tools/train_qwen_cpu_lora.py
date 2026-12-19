@@ -4,7 +4,7 @@
 This is not QLoRA and is not intended to train large Qwen checkpoints.
 """
 from __future__ import annotations
-import argparse, json, os, random
+import argparse, hashlib, json, os, random, re
 from pathlib import Path
 import torch
 from datasets import Dataset
@@ -15,19 +15,30 @@ def load_rows(path: Path) -> list[dict]:
     if not path.is_file():
         raise SystemExit(f"Missing reviewed dataset: {path}")
     rows=[]
-    for line in path.read_text(encoding="utf-8").splitlines():
+    seen=set()
+    for line_no,line in enumerate(path.read_text(encoding="utf-8").splitlines(),1):
         if not line.strip():
             continue
-        item=json.loads(line)
+        try:
+            item=json.loads(line)
+        except json.JSONDecodeError as exc:
+            raise SystemExit(f"Invalid JSON on line {line_no}: {exc}")
         if str(item.get("status","")).lower() not in {"approved","verified","human_verified"}:
             continue
         if not str(item.get("verified_by") or item.get("verifiedBy") or "").strip():
             continue
         q,a=str(item.get("question","")).strip(),str(item.get("answer","")).strip()
-        if len(q)>=8 and len(a)>=20 and len(q)+len(a)<=30000:
-            rows.append({"question":q,"answer":a})
+        if len(q)<8 or len(a)<20 or len(q)+len(a)>30000:
+            continue
+        if re.search(r"(?i)(api[_ -]?key|access[_ -]?token|password)\s*[:=]",q+" "+a):
+            raise SystemExit(f"Possible secret detected on line {line_no}; refusing to train.")
+        digest=hashlib.sha256((q+"\0"+a).encode()).hexdigest()
+        if digest in seen:
+            continue
+        seen.add(digest)
+        rows.append({"question":q,"answer":a})
     if len(rows)<20:
-        raise SystemExit("At least 20 human-approved examples are required.")
+        raise SystemExit("At least 20 unique human-approved examples are required.")
     return rows
 
 def main():
