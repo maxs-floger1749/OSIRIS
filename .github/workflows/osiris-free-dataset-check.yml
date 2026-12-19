@@ -1,0 +1,42 @@
+name: OSIRIS Free Dataset Quality Gate
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "training/approved/**"
+      - "tools/validate_approved_dataset.py"
+      - ".github/workflows/osiris-free-dataset-check.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: osiris-free-dataset-check
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    # Public repositories use standard GitHub-hosted runners without Actions compute charges.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate approved training examples
+        id: validate
+        continue-on-error: true
+        run: python3 tools/validate_approved_dataset.py
+      - name: Upload small validation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: osiris-dataset-validation-${{ github.run_number }}
+          path: training-output/dataset-validation.json
+          if-no-files-found: warn
+          retention-days: 3
+      - name: Fail if dataset is not ready
+        if: steps.validate.outcome == 'failure'
+        run: |
+          echo "Dataset has fewer than 20 approved unique examples or failed validation."
+          exit 1
