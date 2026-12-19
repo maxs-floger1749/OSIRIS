@@ -43,7 +43,14 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          cache: pip
+      - name: Validate training budget
+        env:
+          MAX_STEPS: ${{ inputs.max_steps }}
+        run: |
+          if ! [[ "$MAX_STEPS" =~ ^[0-9]+$ ]] || [ "$MAX_STEPS" -lt 10 ] || [ "$MAX_STEPS" -gt 2000 ]; then
+            echo "max_steps must be an integer from 10 to 2000" >&2
+            exit 1
+          fi
       - name: Install training dependencies
         run: |
           python -m pip install --upgrade pip
