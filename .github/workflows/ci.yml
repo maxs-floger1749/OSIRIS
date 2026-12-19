@@ -32,6 +32,11 @@ jobs:
             [ -f "$f" ] && node --check "$f" && echo "OK $f"
           done
 
+      - name: Validate free CPU training scripts
+        run: |
+          python3 -m py_compile tools/validate_approved_dataset.py tools/train_qwen_cpu_lora.py
+          python3 tools/validate_approved_dataset.py
+
       - name: Type-check (OSIRIS + Jarvis)
         run: |
           set +e
