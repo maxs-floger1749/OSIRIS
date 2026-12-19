@@ -95,7 +95,7 @@ function preferredVoice(language: 'ru-RU' | 'en-GB'): SpeechSynthesisVoice | nul
   const exact = voices.find(v => v.lang.toLowerCase() === language.toLowerCase());
   if (exact) return exact;
   if (language === 'en-GB') {
-    return voices.find(v => /^en-gb\\b/i.test(v.lang))
+    return voices.find(v => /^en-gb\b/i.test(v.lang))
       ?? voices.find(v => /^en-.*(british|uk)/i.test(v.name))
       ?? voices.find(v => /^en-/i.test(v.lang))
       ?? null;
@@ -106,7 +106,7 @@ function preferredVoice(language: 'ru-RU' | 'en-GB'): SpeechSynthesisVoice | nul
 /** Reads a reply aloud in Russian or British English, cutting off the previous utterance. */
 export function speak(text: string) {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-  const clean = text.replace(/^- /gm, '').replace(/\\s+/g, ' ').trim();
+  const clean = text.replace(/^- /gm, '').replace(/\s+/g, ' ').trim();
   if (!clean) return;
   window.speechSynthesis.cancel();
   const language: 'ru-RU' | 'en-GB' = /[А-Яа-яЁё]/.test(clean) ? 'ru-RU' : 'en-GB';
