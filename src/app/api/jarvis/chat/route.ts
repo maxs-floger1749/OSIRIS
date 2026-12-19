@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import { allowsCloudFallback, resolveJarvisMode } from '@/lib/jarvis/mode';
+import { createIntelligencePlan, mayUseCloudFallback } from '@/lib/jarvis/intelligence';
 
 interface MemoryItem {
   id: string;
@@ -689,8 +689,9 @@ export async function POST(req: Request) {
   if (!message) return NextResponse.json({ error: 'Пустое сообщение' }, { status: 400 });
   if (message.length > 8000) return NextResponse.json({ error: 'Сообщение слишком длинное (максимум 8000 символов)' }, { status: 413 });
 
-  const mode = resolveJarvisMode(body.mode);
-  const webEnabled = body.webSearch === true;
+  const intelligence = createIntelligencePlan(body.mode, body.webSearch === true);
+  const mode = intelligence.mode;
+  const webEnabled = intelligence.webTools;
 
   const state = loadBrain();
   state.history.push({ id: 'u-' + Date.now(), role: 'user', text: message, source: 'user', createdAt: new Date().toISOString() });
@@ -747,7 +748,7 @@ export async function POST(req: Request) {
 
   // 3. Live weather context (passed naturally to the AI!)
   const weatherMatch = message.match(/(?:погода|weather)(?:\s+(?:в\s+)?([A-Za-zА-Яа-яЁё\- ]{2,30}))?/i);
-  if (webEnabled && mode !== 'local' && weatherMatch) {
+  if (webEnabled && weatherMatch) {
     const city = (weatherMatch[1] || 'Москва').trim();
     const w = await fetchWeather(city);
     if (w) liveContext += `Живая погода (${city}): ${w}\n`;
@@ -769,10 +770,10 @@ export async function POST(req: Request) {
   let reply: { text: string; source: string } | null = null;
   let lastApiError: string | null = null;
 
-  if (mode === 'local' || mode === 'ollama' || mode === 'coop') {
+  if (intelligence.primary === 'ollama') {
     reply = await callOllama(messages);
   }
-  if (!reply && allowsCloudFallback(mode)) {
+  if (!reply && (intelligence.primary === 'cloud' || mayUseCloudFallback(intelligence, true))) {
     const apiRes = await callCloudApi(messages);
     if (apiRes && 'error' in apiRes) lastApiError = apiRes.error;
     else if (apiRes) reply = apiRes;
@@ -790,7 +791,7 @@ export async function POST(req: Request) {
   // Optional network-assisted research is available only in explicitly selected cloud modes.
   // Retrieved material remains unverified candidate data until a human reviews it.
   let autoLearned = false;
-  if (webEnabled && allowsCloudFallback(mode) && (reply.source === 'local-fallback' || isUncertainReply(reply.text))) {
+  if (webEnabled && (mode === 'coop' || mode === 'api') && (reply.source === 'local-fallback' || isUncertainReply(reply.text))) {
     const ruSources = await learnFromRuSources(message);
     if (ruSources.length > 0) {
       autoLearned = true;
@@ -813,9 +814,13 @@ export async function POST(req: Request) {
         state.trainingPairs += 1;
       }
 
-      if (mode !== 'local') {
+      if (mode === 'coop' || mode === 'api' || mode === 'ollama') {
         const retryMsgs = [{ role: 'system', content: buildSystemPrompt(state, liveContext, webSources) }, ...recent];
-        const retryRes = (mode === 'ollama' ? await callOllama(retryMsgs) : null) || (await callCloudApi(retryMsgs)) || (await callOllama(retryMsgs));
+        let retryRes: { text: string; source: string } | { error: string } | null = null;
+        if (intelligence.primary === 'ollama') retryRes = await callOllama(retryMsgs);
+        if (!retryRes && (intelligence.primary === 'cloud' || mayUseCloudFallback(intelligence, true))) {
+          retryRes = await callCloudApi(retryMsgs);
+        }
         if (retryRes && !('error' in retryRes)) {
           reply = retryRes;
         } else {
