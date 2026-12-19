@@ -39,7 +39,7 @@ export function shouldEvaInitiateCheckIn(
   if (!preferences.proactiveCheckIns || !hasFreshPermission) return false;
   if (!preferences.quietHours) return true;
   const { start, end } = preferences.quietHours;
-  if (!/^([01]\\d|2[0-3]):[0-5]\\d$/.test(start) || !/^([01]\\d|2[0-3]):[0-5]\\d$/.test(end)) {
+  if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(start) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(end)) {
     return false;
   }
   if (start <= end) return localTime < start || localTime >= end;
