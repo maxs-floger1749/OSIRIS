@@ -52,7 +52,6 @@ const DEFAULT_BUDGET: ExecutionBudget = {
 export class IntelligenceOrchestrator {
   private readonly activeAbortControllers = new Map<string, AbortController>();
   private readonly plannedQueues = new Map<string, PlannedAction[]>();
-  private readonly grantedScopesByTask = new Map<string, string[]>();
 
   constructor(
     private readonly store: TaskStore,
@@ -73,13 +72,13 @@ export class IntelligenceOrchestrator {
       prompt: input.prompt,
       status: 'queued',
       budget: { ...DEFAULT_BUDGET, ...input.budget },
+      grantedScopes: [...input.grantedScopes],
       steps: [],
       createdAt: now,
       updatedAt: now,
       version: 1,
     };
 
-    this.grantedScopesByTask.set(task.taskId, input.grantedScopes);
     await this.store.save(task);
     await this.sync.publish(task.userId, { type: 'task.updated', task });
     return task;
@@ -95,7 +94,18 @@ export class IntelligenceOrchestrator {
     const globalTimer = setTimeout(() => abortController.abort(), task.budget.timeoutMs);
 
     try {
-      if (task.status === 'queued') {
+      if (task.steps.some((step) => step.status === 'running')) {
+        const interrupted = task.steps.find((step) => step.status === 'running')!;
+        interrupted.status = 'failed';
+        interrupted.finishedAt = new Date().toISOString();
+        interrupted.error = 'Execution was interrupted; automatic replay is blocked to prevent duplicate external effects. Reconcile this step manually.';
+        task.status = 'failed';
+        task.resultSummary = interrupted.error;
+        await this.persistAndNotify(task);
+        return task;
+      }
+
+      if (task.status === 'queued' || (task.status === 'planning' && task.steps.length === 0)) {
         task.status = 'planning';
         await this.persistAndNotify(task);
 
@@ -110,6 +120,7 @@ export class IntelligenceOrchestrator {
           title: a.title,
           toolName: a.toolName,
           status: 'pending',
+          actionInput: structuredClone(a.input),
         }));
       }
 
@@ -133,9 +144,17 @@ export class IntelligenceOrchestrator {
     const approval = await this.store.getApproval(approvalId);
     if (!approval) throw new Error(`Approval not found: ${approvalId}`);
     if (approval.status !== 'pending') throw new Error(`Approval already resolved: ${approval.status}`);
+    if (Date.now() >= new Date(approval.expiresAt).getTime()) {
+      approval.status = 'expired';
+      await this.store.saveApproval(approval);
+      throw new Error('Approval has expired; request a fresh approval before continuing.');
+    }
 
     const task = await this.store.get(approval.taskId);
     if (!task) throw new Error(`Task not found: ${approval.taskId}`);
+    if (task.pendingApproval?.approvalId !== approval.approvalId) {
+      throw new Error('Approval does not match the task current pending approval.');
+    }
 
     approval.status = decision;
     approval.decidedByDeviceId = deviceId;
@@ -188,8 +207,12 @@ export class IntelligenceOrchestrator {
     abortSignal: AbortSignal,
     approvedCurrentStep = false,
   ): Promise<AssistantTask> {
-    const queue = this.plannedQueues.get(task.taskId) ?? [];
-    const grantedScopes = this.grantedScopesByTask.get(task.taskId) ?? [];
+    const queue = this.plannedQueues.get(task.taskId) ?? task.steps.map((step) => ({
+      title: step.title,
+      toolName: step.toolName ?? '',
+      input: step.actionInput ?? {},
+    }));
+    const grantedScopes = task.grantedScopes ?? [];
     task.status = 'running';
     await this.persistAndNotify(task);
 
@@ -203,7 +226,7 @@ export class IntelligenceOrchestrator {
       const step: TaskStep = task.steps[i];
       if (step.status === 'completed' || step.status === 'skipped') continue;
 
-      const action = queue[i];
+      const action = queue[i] ?? (step.toolName ? { title: step.title, toolName: step.toolName, input: step.actionInput ?? {} } : undefined);
       const tool = action ? this.registry.get(action.toolName) : undefined;
       if (!action || !tool) {
         step.status = 'failed';

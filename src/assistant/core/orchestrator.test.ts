@@ -82,6 +82,98 @@ describe('IntelligenceOrchestrator', () => {
     expect(completed.status).toBe('completed');
     expect(completed.steps.every((s) => s.status === 'completed')).toBe(true);
   });
+
+  it('restores persisted step inputs and grants in a fresh orchestrator instance', async () => {
+    const { store, sync } = createMemoryDeps();
+    const registry = new ToolRegistry();
+    let executedInput: unknown;
+    registry.register({
+      name: 'notes.write',
+      domain: 'documents',
+      description: 'Write note',
+      riskLevel: 'write',
+      requiredScopes: ['notes:write'],
+      timeoutMs: 2000,
+      async execute(input) {
+        executedInput = input;
+        return { ok: true, untrustedExternalData: false, data: { saved: true } };
+      },
+    });
+    const planner: TaskPlanner = {
+      async plan() {
+        return [{ title: 'Save note', toolName: 'notes.write', input: { text: 'durable payload' } }];
+      },
+    };
+
+    const firstRuntime = new IntelligenceOrchestrator(store, registry, planner, sync);
+    const created = await firstRuntime.submitTask({
+      userId: 'u2',
+      originDeviceId: 'd-android',
+      originPlatform: 'android',
+      inputMode: 'text',
+      prompt: 'Save a note',
+      grantedScopes: ['notes:write'],
+    });
+    const paused = await firstRuntime.runTask(created.taskId);
+    expect(paused.status).toBe('awaiting_approval');
+
+    const restartedRuntime = new IntelligenceOrchestrator(store, registry, planner, sync);
+    const completed = await restartedRuntime.resolveApproval(
+      paused.pendingApproval!.approvalId,
+      'approved',
+      'd-android',
+    );
+    expect(completed.status).toBe('completed');
+    expect(executedInput).toEqual({ text: 'durable payload' });
+  });
+
+  it('does not replay a step left running after a process interruption', async () => {
+    const { store, sync } = createMemoryDeps();
+    const registry = new ToolRegistry();
+    let executions = 0;
+    registry.register({
+      name: 'external.send',
+      domain: 'automation',
+      description: 'Send external message',
+      riskLevel: 'read',
+      requiredScopes: [],
+      timeoutMs: 2000,
+      async execute() {
+        executions += 1;
+        return { ok: true, untrustedExternalData: false, data: {} };
+      },
+    });
+    const planner: TaskPlanner = { async plan() { return []; } };
+    const task: AssistantTask = {
+      taskId: 'interrupted-task',
+      userId: 'u3',
+      originDeviceId: 'd-web',
+      originPlatform: 'web',
+      inputMode: 'text',
+      prompt: 'Interrupted',
+      status: 'running',
+      budget: { maxSteps: 2, maxToolCallsPerStep: 1, maxTotalTokens: 1000, timeoutMs: 10000, maxExternalRequests: 2 },
+      grantedScopes: [],
+      steps: [{
+        stepId: 'step-1',
+        order: 1,
+        title: 'Possibly sent already',
+        toolName: 'external.send',
+        actionInput: {},
+        status: 'running',
+      }],
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+      version: 1,
+    };
+    await store.save(task);
+
+    const restartedRuntime = new IntelligenceOrchestrator(store, registry, planner, sync);
+    const recovered = await restartedRuntime.runTask(task.taskId);
+    expect(recovered.status).toBe('failed');
+    expect(recovered.steps[0].error).toContain('automatic replay is blocked');
+    expect(executions).toBe(0);
+  });
 });
 
 describe('SelfImprovementEngine', () => {

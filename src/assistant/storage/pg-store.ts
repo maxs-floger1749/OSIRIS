@@ -15,14 +15,15 @@ export class PostgresTaskStore implements TaskStore {
     await this.db.query(
       `INSERT INTO assistant_tasks (
         task_id, project_id, user_id, origin_device_id, origin_platform,
-        input_mode, prompt, status, budget, result_summary, artifact_urls, version, created_at, updated_at
-      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::jsonb, $10, $11::jsonb, $12, $13, $14)
+        input_mode, prompt, status, budget, granted_scopes, result_summary, artifact_urls, version, created_at, updated_at
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::jsonb, $10::jsonb, $11, $12::jsonb, $13, $14, $15)
       ON CONFLICT (task_id) DO UPDATE SET
         status = EXCLUDED.status,
         result_summary = EXCLUDED.result_summary,
         artifact_urls = EXCLUDED.artifact_urls,
         version = EXCLUDED.version,
-        updated_at = EXCLUDED.updated_at`,
+        updated_at = EXCLUDED.updated_at,
+        granted_scopes = EXCLUDED.granted_scopes`,
       [
         task.taskId,
         task.projectId ?? null,
@@ -33,6 +34,7 @@ export class PostgresTaskStore implements TaskStore {
         task.prompt,
         task.status,
         JSON.stringify(task.budget),
+        JSON.stringify(task.grantedScopes ?? []),
         task.resultSummary ?? null,
         JSON.stringify(task.artifactUrls ?? []),
         task.version,
@@ -43,13 +45,14 @@ export class PostgresTaskStore implements TaskStore {
 
     for (const step of task.steps) {
       await this.db.query(
-        `INSERT INTO task_steps (step_id, task_id, step_order, title, tool_name, status, started_at, finished_at, error)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+        `INSERT INTO task_steps (step_id, task_id, step_order, title, tool_name, status, started_at, finished_at, error, action_input)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10::jsonb)
          ON CONFLICT (step_id) DO UPDATE SET
            status = EXCLUDED.status,
            started_at = EXCLUDED.started_at,
            finished_at = EXCLUDED.finished_at,
-           error = EXCLUDED.error`,
+           error = EXCLUDED.error,
+           action_input = EXCLUDED.action_input`,
         [
           step.stepId,
           task.taskId,
@@ -60,6 +63,7 @@ export class PostgresTaskStore implements TaskStore {
           step.startedAt ?? null,
           step.finishedAt ?? null,
           step.error ?? null,
+          JSON.stringify(step.actionInput ?? {}),
         ],
       );
     }
@@ -78,6 +82,14 @@ export class PostgresTaskStore implements TaskStore {
       [taskId],
     );
 
+    const approvalRes = await this.db.query<Record<string, any>>(
+      `SELECT * FROM approval_requests
+       WHERE task_id = $1 AND status = 'pending'
+       ORDER BY created_at DESC LIMIT 1`,
+      [taskId],
+    );
+    const pending = approvalRes.rows[0];
+
     return {
       taskId: row.task_id,
       projectId: row.project_id ?? undefined,
@@ -88,11 +100,26 @@ export class PostgresTaskStore implements TaskStore {
       prompt: row.prompt,
       status: row.status,
       budget: row.budget,
+      grantedScopes: row.granted_scopes ?? [],
+      pendingApproval: pending ? {
+        approvalId: pending.approval_id,
+        taskId: pending.task_id,
+        stepId: pending.step_id,
+        riskLevel: pending.risk_level,
+        actionTitle: pending.action_title,
+        targetResource: pending.target_resource,
+        summary: pending.summary,
+        status: pending.status,
+        expiresAt: new Date(pending.expires_at).toISOString(),
+        decidedByDeviceId: pending.decided_by_device_id ?? undefined,
+        decidedAt: pending.decided_at ? new Date(pending.decided_at).toISOString() : undefined,
+      } : undefined,
       steps: stepsRes.rows.map((s) => ({
         stepId: s.step_id,
         order: s.step_order,
         title: s.title,
         toolName: s.tool_name ?? undefined,
+        actionInput: s.action_input ?? {},
         status: s.status,
         startedAt: s.started_at ? new Date(s.started_at).toISOString() : undefined,
         finishedAt: s.finished_at ? new Date(s.finished_at).toISOString() : undefined,

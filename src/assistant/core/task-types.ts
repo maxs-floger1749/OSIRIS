@@ -38,6 +38,7 @@ export interface TaskStep {
   order: number;
   title: string;
   toolName?: string;
+  actionInput?: Record<string, unknown>;
   status: 'pending' | 'running' | 'awaiting_approval' | 'completed' | 'failed' | 'skipped';
   startedAt?: string;
   finishedAt?: string;
@@ -54,6 +55,7 @@ export interface AssistantTask {
   prompt: string;
   status: TaskStatus;
   budget: ExecutionBudget;
+  grantedScopes: string[];
   steps: TaskStep[];
   pendingApproval?: ApprovalRequest;
   resultSummary?: string;
