@@ -16,8 +16,7 @@ interface ProviderRecord {
 const DATA_DIR = path.join(process.cwd(), '.osiris_data');
 const PROVIDERS_FILE = path.join(DATA_DIR, 'providers.json');
 const BRAIN_FILE = path.join(DATA_DIR, 'brain.json');
-const ALL_FILE = path.join(DATA_DIR, 'training_pairs.jsonl');
-const VERIFIED_FILE = path.join(DATA_DIR, 'training_pairs_verified.jsonl');
+const CANDIDATE_FILE = path.join(DATA_DIR, 'training_pairs_candidates.jsonl');
 
 function loadProviders(): ProviderRecord[] {
   try {
@@ -245,29 +244,18 @@ export async function POST(req: Request) {
             ],
             topic,
             teacher: `${p.name}:${p.model}`,
-            score: 9,
+            score: 0,
+            status: 'candidate',
             ts: new Date().toISOString(),
           };
-          fs.appendFileSync(ALL_FILE, JSON.stringify(rec) + '\n', 'utf8');
-          fs.appendFileSync(VERIFIED_FILE, JSON.stringify(rec) + '\n', 'utf8');
+          fs.appendFileSync(CANDIDATE_FILE, JSON.stringify(rec) + '\n', 'utf8');
           brain.trainingPairs += 1;
-          brain.verifiedPairs += 1;
-          if (it.fact) {
-            brain.knowledge.push({
-              id: `hub-${Date.now()}-${added}`,
-              fact: String(it.fact).trim().slice(0, 180),
-              score: 9,
-              teacher: `${p.name}:${p.model}`,
-              student: 'osiris-jarvis',
-              createdAt: new Date().toISOString(),
-            });
-          }
           added += 1;
         }
         if (brain.knowledge.length > 300) brain.knowledge = brain.knowledge.slice(-300);
         fs.writeFileSync(BRAIN_FILE, JSON.stringify(brain, null, 2), 'utf8');
         addedTotal += added;
-        reports.push(`${p.name}: +${added} пар`);
+        reports.push(`${p.name}: +${added} кандидатов (не проверены, не обучают веса)`);
       } catch (e) {
         reports.push(`${p.name}: ${e instanceof Error ? e.message : 'ошибка'}`);
       }

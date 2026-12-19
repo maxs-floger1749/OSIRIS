@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
+import { allowsCloudFallback, resolveJarvisMode } from '@/lib/jarvis/mode';
 
 interface MemoryItem {
   id: string;
@@ -24,6 +25,7 @@ interface LearnedRule {
 
 interface KnowledgeEntry {
   id: string;
+  status?: 'candidate' | 'verified' | 'rejected';
   fact: string;
   score: number;
   teacher: string;
@@ -63,6 +65,7 @@ const DATA_DIR = path.join(process.cwd(), '.osiris_data');
 const BRAIN_FILE = path.join(DATA_DIR, 'brain.json');
 const ALL_DATASET_FILE = path.join(DATA_DIR, 'training_pairs.jsonl');
 const VERIFIED_DATASET_FILE = path.join(DATA_DIR, 'training_pairs_verified.jsonl');
+const CANDIDATE_DATASET_FILE = path.join(DATA_DIR, 'training_pairs_candidates.jsonl');
 
 function loadBrain(): BrainState {
   try {
@@ -118,6 +121,24 @@ function appendJsonl(filePath: string, payload: unknown): void {
   }
 }
 
+function countHumanVerifiedPairs(): number {
+  try {
+    if (!fs.existsSync(VERIFIED_DATASET_FILE)) return 0;
+    return fs.readFileSync(VERIFIED_DATASET_FILE, 'utf8').split(/\r?\n/).filter((line) => {
+      if (!line.trim()) return false;
+      try {
+        const record = JSON.parse(line) as { status?: unknown; verifiedBy?: unknown; verifiedAt?: unknown };
+        return record.status === 'verified' && typeof record.verifiedBy === 'string' && Boolean(record.verifiedBy.trim()) &&
+          typeof record.verifiedAt === 'string' && Boolean(record.verifiedAt.trim());
+      } catch {
+        return false;
+      }
+    }).length;
+  } catch {
+    return 0;
+  }
+}
+
 function cleanHtml(s: string): string {
   return s
     .replace(/<[^>]+>/g, ' ')
@@ -141,7 +162,7 @@ function getSystemSnapshot(state: BrainState): string {
     `Ollama URL: ${process.env.OLLAMA_URL || 'http://127.0.0.1:11434'} (${process.env.OLLAMA_MODEL || 'qwen2.5:3b'})`,
     `Облачный ИИ-учитель: ${process.env.JARVIS_API_KEY ? `подключён (${process.env.JARVIS_MODEL || 'claude-fable-5'})` : 'не настроен'}`,
     `Память: ${state.memories.length} записей | Активных задач: ${state.tasks.filter((t) => !t.done).length}`,
-    `Датасет для обучения своей ИИ: ${state.verifiedPairs} проверенных пар (всего ${state.trainingPairs})`,
+    `Датасет для обучения своей ИИ: ${countHumanVerifiedPairs()} проверенных пар (всего ${state.trainingPairs})`,
   ].join('\n');
 }
 
@@ -432,9 +453,8 @@ async function callCloudApi(
   }
 }
 
-// Active Teacher -> Student training generator:
-// "обучи мою ии: <тема>" asks the teacher LLM to generate 8 verified Russian Q/A pairs
-// saved directly into training_pairs_verified.jsonl + shared knowledge.
+// Local candidate generator: Ollama creates examples for later human review.
+// Generated examples are never marked verified and never change model weights.
 async function runCurriculumTraining(topic: string, state: BrainState): Promise<{ text: string; source: string }> {
   const prompt = [
     {
@@ -445,7 +465,7 @@ async function runCurriculumTraining(topic: string, state: BrainState): Promise<
     { role: 'user', content: `Тема обучения: ${topic}` },
   ];
 
-  const teacherRes = (await callCloudApi(prompt, 55000)) || (await callOllama(prompt, 60000));
+  const teacherRes = await callOllama(prompt, 60000);
   if (!teacherRes || 'error' in teacherRes) {
     return {
       text: `Не удалось запустить обучение по теме «${topic}»: учитель-ИИ сейчас недоступен.`,
@@ -461,37 +481,28 @@ async function runCurriculumTraining(topic: string, state: BrainState): Promise<
   try {
     const items = JSON.parse(jsonMatch[0]) as Array<{ q?: string; a?: string; fact?: string }>;
     let added = 0;
-    for (const item of items) {
-      if (!item.q || !item.a) continue;
+    for (const item of items.slice(0, 8)) {
+      if (typeof item.q !== 'string' || typeof item.a !== 'string' || !item.q.trim() || !item.a.trim()) continue;
+      const question = item.q.trim().slice(0, 2000);
+      const answer = item.a.trim().slice(0, 4000);
       const rec = {
         messages: [
           { role: 'system', content: 'Ты OSIRIS — автономный персональный ИИ-ассистент в стиле Джарвиса.' },
-          { role: 'user', content: String(item.q).trim() },
-          { role: 'assistant', content: String(item.a).trim() },
+          { role: 'user', content: question },
+          { role: 'assistant', content: answer },
         ],
         topic,
         teacher: teacherRes.source,
-        score: 9,
+        score: 0,
+        status: 'candidate',
         ts: new Date().toISOString(),
       };
-      appendJsonl(ALL_DATASET_FILE, rec);
-      appendJsonl(VERIFIED_DATASET_FILE, rec);
+      appendJsonl(CANDIDATE_DATASET_FILE, rec);
       state.trainingPairs += 1;
-      state.verifiedPairs += 1;
-      if (item.fact) {
-        state.knowledge.push({
-          id: 'kn-' + Date.now() + '-' + added,
-          fact: String(item.fact).trim().slice(0, 180),
-          score: 9,
-          teacher: teacherRes.source,
-          student: 'osiris-jarvis',
-          createdAt: new Date().toISOString(),
-        });
-      }
       added += 1;
     }
     return {
-      text: `Обучил датасет твоей локальной ИИ по теме «${topic}».\n• Добавлено проверенных пар: ${added}\n• Всего проверенных пар в датасете: ${state.verifiedPairs}\n• Записей в общем опыте: ${state.knowledge.length}\n\nНа VPS/ПК выполни \`bash tools/train-ollama-from-dataset.sh\`, чтобы вшить эти знания в модель \`osiris-jarvis\`.`,
+      text: `Подготовил кандидатов для будущей проверки по теме «${topic}».\n• Новых кандидатов: ${added}\n• Проверенных пар: ${countHumanVerifiedPairs()}\n• Весы модели не менялись. Кандидаты не считаются обучением и не попали в проверенный датасет.`,
       source: teacherRes.source,
     };
   } catch {
@@ -518,15 +529,13 @@ async function judgeAndLearnInBackground(entryId: string, userMsg: string, teach
       if (r && !('error' in r)) { studentName = r.source; rawJudge = r.text; }
     }
 
-    let score = 8;
-    let lesson = '';
+    let score = 0;
     if (rawJudge) {
       const m = rawJudge.match(/\{[\s\S]*\}/);
       if (m) {
         try {
-          const parsed = JSON.parse(m[0]) as { score?: unknown; lesson?: unknown };
+          const parsed = JSON.parse(m[0]) as { score?: unknown };
           if (typeof parsed.score === 'number') score = Math.max(1, Math.min(10, Math.round(parsed.score)));
-          if (typeof parsed.lesson === 'string') lesson = parsed.lesson.trim();
         } catch { /* keep default */ }
       }
     }
@@ -542,28 +551,15 @@ async function judgeAndLearnInBackground(entryId: string, userMsg: string, teach
       score,
       ts: new Date().toISOString(),
     };
-    appendJsonl(ALL_DATASET_FILE, record);
+    appendJsonl(ALL_DATASET_FILE, { ...record, status: score >= 7 ? 'candidate' : 'unreviewed' });
+    if (score >= 7) appendJsonl(CANDIDATE_DATASET_FILE, { ...record, status: 'candidate' });
 
     const latest = loadBrain();
     latest.trainingPairs += 1;
-    if (score >= 7) {
-      appendJsonl(VERIFIED_DATASET_FILE, record);
-      latest.verifiedPairs += 1;
-      if (lesson && lesson.toUpperCase() !== 'NONE' && lesson.length > 5) {
-        latest.knowledge.push({
-          id: 'kn-' + Date.now(),
-          fact: lesson.slice(0, 200),
-          score,
-          teacher: teacherSource,
-          student: studentName,
-          createdAt: new Date().toISOString(),
-        });
-      }
-    }
     const target = latest.history.find((h) => h.id === entryId);
     if (target) {
       target.qualityScore = score;
-      target.learnedBy = score >= 7 ? `${studentName} (✓)` : `${studentName} (отсеяно)`;
+      target.learnedBy = score >= 7 ? `${studentName} (кандидат, нужна проверка)` : `${studentName} (не прошёл оценку)`;
     }
     saveBrain(latest);
   } catch { /* non-fatal */ }
@@ -572,7 +568,7 @@ async function judgeAndLearnInBackground(entryId: string, userMsg: string, teach
 function buildSystemPrompt(state: BrainState, liveContext: string, webSources: WebSource[]): string {
   const mem = state.memories.slice(-15).map((m) => `- ${m.text}`).join('\n');
   const tasks = state.tasks.slice(-15).map((t) => `- ${t.done ? '[готово]' : '[активно]'} #${t.id} ${t.title}`).join('\n');
-  const shared = state.knowledge.slice(-20).map((k) => `- ${k.fact}`).join('\n');
+  const shared = state.knowledge.filter((k) => k.status === 'verified').slice(-20).map((k) => `- ${k.fact}`).join('\n');
   const web = webSources.map((s, i) => `[${i + 1}] ${s.title} (${s.url})\n${s.snippet}`).join('\n\n');
 
   return [
@@ -604,24 +600,24 @@ function loadLastSeen(state: BrainState): LastSeen {
       return JSON.parse(fs.readFileSync(LAST_SEEN_FILE, 'utf8')) as LastSeen;
     }
   } catch { /* ignore */ }
-  return { at: new Date(0).toISOString(), verifiedPairs: state.verifiedPairs, knowledgeCount: state.knowledge.length };
+  return { at: new Date(0).toISOString(), verifiedPairs: countHumanVerifiedPairs(), knowledgeCount: state.knowledge.length };
 }
 
 function saveLastSeen(state: BrainState): void {
   if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
   fs.writeFileSync(
     LAST_SEEN_FILE,
-    JSON.stringify({ at: new Date().toISOString(), verifiedPairs: state.verifiedPairs, knowledgeCount: state.knowledge.length }, null, 2),
+    JSON.stringify({ at: new Date().toISOString(), verifiedPairs: countHumanVerifiedPairs(), knowledgeCount: state.knowledge.length }, null, 2),
     'utf8'
   );
 }
 
 function buildAwayReport(state: BrainState) {
   const seen = loadLastSeen(state);
-  const newPairs = Math.max(0, state.verifiedPairs - (seen.verifiedPairs || 0));
+  const newPairs = Math.max(0, countHumanVerifiedPairs() - (seen.verifiedPairs || 0));
   const seenTime = new Date(seen.at || 0).getTime();
   const recentFacts = state.knowledge
-    .filter((k) => new Date(k.createdAt || 0).getTime() > seenTime)
+    .filter((k) => k.status === 'verified' && new Date(k.createdAt || 0).getTime() > seenTime)
     .slice(-5);
 
   if (newPairs <= 0 && recentFacts.length === 0) return null;
@@ -667,7 +663,7 @@ export async function GET() {
       memories: state.memories.length,
       tasksActive: state.tasks.filter((t) => !t.done).length,
       knowledge: state.knowledge.length,
-      verifiedPairs: state.verifiedPairs,
+      verifiedPairs: countHumanVerifiedPairs(),
       trainingPairs: state.trainingPairs,
     },
     awayReport: buildAwayReport(state),
@@ -691,10 +687,10 @@ export async function POST(req: Request) {
 
   const message = typeof body.message === 'string' ? body.message.trim() : '';
   if (!message) return NextResponse.json({ error: 'Пустое сообщение' }, { status: 400 });
+  if (message.length > 8000) return NextResponse.json({ error: 'Сообщение слишком длинное (максимум 8000 символов)' }, { status: 413 });
 
-  const modeRaw = typeof body.mode === 'string' ? body.mode : process.env.JARVIS_BRAIN_MODE || 'coop';
-  const mode = ['coop', 'ollama', 'api', 'local'].includes(modeRaw) ? modeRaw : 'coop';
-  const webEnabled = body.webSearch !== false;
+  const mode = resolveJarvisMode(body.mode);
+  const webEnabled = body.webSearch === true;
 
   const state = loadBrain();
   state.history.push({ id: 'u-' + Date.now(), role: 'user', text: message, source: 'user', createdAt: new Date().toISOString() });
@@ -708,7 +704,7 @@ export async function POST(req: Request) {
       role: 'assistant',
       text: res.text,
       source: res.source,
-      learnedBy: 'osiris-jarvis (датасет пополнен)',
+      learnedBy: 'кандидаты собраны, ожидают проверки',
       createdAt: new Date().toISOString(),
     };
     state.history.push(entry);
@@ -720,7 +716,7 @@ export async function POST(req: Request) {
         memories: state.memories.length,
         tasksActive: state.tasks.filter((t) => !t.done).length,
         knowledge: state.knowledge.length,
-        verifiedPairs: state.verifiedPairs,
+        verifiedPairs: countHumanVerifiedPairs(),
         trainingPairs: state.trainingPairs,
       },
       history: state.history,
@@ -751,7 +747,7 @@ export async function POST(req: Request) {
 
   // 3. Live weather context (passed naturally to the AI!)
   const weatherMatch = message.match(/(?:погода|weather)(?:\s+(?:в\s+)?([A-Za-zА-Яа-яЁё\- ]{2,30}))?/i);
-  if (weatherMatch) {
+  if (webEnabled && mode !== 'local' && weatherMatch) {
     const city = (weatherMatch[1] || 'Москва').trim();
     const w = await fetchWeather(city);
     if (w) liveContext += `Живая погода (${city}): ${w}\n`;
@@ -773,30 +769,28 @@ export async function POST(req: Request) {
   let reply: { text: string; source: string } | null = null;
   let lastApiError: string | null = null;
 
-  if (mode !== 'local') {
-    if (mode === 'ollama' || mode === 'coop') {
-      reply = await callOllama(messages);
-    }
-    if (!reply && (mode === 'api' || mode === 'coop')) {
-      const apiRes = await callCloudApi(messages);
-      if (apiRes && 'error' in apiRes) lastApiError = apiRes.error;
-      else if (apiRes) reply = apiRes;
-    }
+  if (mode === 'local' || mode === 'ollama' || mode === 'coop') {
+    reply = await callOllama(messages);
+  }
+  if (!reply && allowsCloudFallback(mode)) {
+    const apiRes = await callCloudApi(messages);
+    if (apiRes && 'error' in apiRes) lastApiError = apiRes.error;
+    else if (apiRes) reply = apiRes;
   }
 
   if (!reply) {
     reply = {
       text: lastApiError
         ? `Не удалось связаться с ИИ (${lastApiError}).\n\nЛокальные данные:\n${getSystemSnapshot(state)}${liveContext ? '\n' + liveContext : ''}`
-        : `Локальный ИИ (Ollama) сейчас не запущен, API-ключ не задан.\n\nЖивые данные:\n${getSystemSnapshot(state)}${liveContext ? '\n' + liveContext : ''}`,
+         : `Локальная модель Ollama сейчас недоступна. Запусти Ollama и загрузи модель, затем повтори запрос.\n\nЛокальные данные:\n${getSystemSnapshot(state)}${liveContext ? '\n' + liveContext : ''}`,
       source: 'local-fallback',
     };
   }
 
-  // Self-learning trigger: if the AI doesn't know the answer, study Habr + Wikipedia RU,
-  // save the new facts to brain.json + verified dataset, queue topic, and retry answer!
+  // Optional network-assisted research is available only in explicitly selected cloud modes.
+  // Retrieved material remains unverified candidate data until a human reviews it.
   let autoLearned = false;
-  if (reply.source === 'local-fallback' || isUncertainReply(reply.text)) {
+  if (webEnabled && allowsCloudFallback(mode) && (reply.source === 'local-fallback' || isUncertainReply(reply.text))) {
     const ruSources = await learnFromRuSources(message);
     if (ruSources.length > 0) {
       autoLearned = true;
@@ -804,27 +798,19 @@ export async function POST(req: Request) {
       queueTopicForAutoLearning(message);
       for (const src of ruSources) {
         const fact = `${src.title}: ${src.snippet}`.slice(0, 200);
-        state.knowledge.push({
-          id: 'self-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-          fact,
-          score: 8,
-          teacher: 'ru-auto-learn',
-          student: 'osiris-jarvis',
-          createdAt: new Date().toISOString(),
-        });
-        appendJsonl(VERIFIED_DATASET_FILE, {
+        appendJsonl(CANDIDATE_DATASET_FILE, {
           messages: [
             { role: 'system', content: 'Ты OSIRIS — автономный персональный ИИ-ассистент в стиле Джарвиса.' },
             { role: 'user', content: message },
             { role: 'assistant', content: `${src.title}: ${src.snippet}` },
           ],
           teacher: 'ru-auto-learn',
-          score: 8,
+          score: 0,
+          status: 'candidate',
           url: src.url,
           ts: new Date().toISOString(),
         });
         state.trainingPairs += 1;
-        state.verifiedPairs += 1;
       }
 
       if (mode !== 'local') {
@@ -869,7 +855,7 @@ export async function POST(req: Request) {
       memories: state.memories.length,
       tasksActive: state.tasks.filter((t) => !t.done).length,
       knowledge: state.knowledge.length,
-      verifiedPairs: state.verifiedPairs,
+      verifiedPairs: countHumanVerifiedPairs(),
       trainingPairs: state.trainingPairs,
     },
     history: state.history,
@@ -895,7 +881,7 @@ export async function DELETE() {
       memories: state.memories.length,
       tasksActive: state.tasks.filter((t) => !t.done).length,
       knowledge: state.knowledge.length,
-      verifiedPairs: state.verifiedPairs,
+      verifiedPairs: countHumanVerifiedPairs(),
       trainingPairs: state.trainingPairs,
     },
   });
