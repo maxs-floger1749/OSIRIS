@@ -4,6 +4,11 @@ node_modules
 out
 build
 
+# OSIRIS private and training data must never enter a Docker build context
+.osiris_data/
+training/
+training-output/
+
 # Local env / secrets
 .env
 .env.local
