@@ -89,7 +89,7 @@ describe('IntelligenceOrchestrator', () => {
     let executedInput: unknown;
     registry.register({
       name: 'notes.write',
-      domain: 'notes',
+      domain: 'documents',
       description: 'Write note',
       riskLevel: 'write',
       requiredScopes: ['notes:write'],
@@ -133,7 +133,7 @@ describe('IntelligenceOrchestrator', () => {
     let executions = 0;
     registry.register({
       name: 'external.send',
-      domain: 'external',
+      domain: 'automation',
       description: 'Send external message',
       riskLevel: 'read',
       requiredScopes: [],
