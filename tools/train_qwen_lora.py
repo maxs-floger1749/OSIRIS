@@ -25,6 +25,8 @@ from transformers import (
 )
 
 def read_approved(path: Path) -> list[dict]:
+    if not path.is_file():
+        raise SystemExit(f"Approved dataset not found: {path}. Add training/approved/train.jsonl first.")
     rows: list[dict] = []
     rejected = 0
     for line_no, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
@@ -64,6 +66,8 @@ def main() -> None:
     parser.add_argument("--max-length", type=int, default=1024)
     args = parser.parse_args()
 
+    if args.max_steps < 10 or args.max_steps > 2000:
+        raise SystemExit("--max-steps must be between 10 and 2000.")
     if not torch.cuda.is_available():
         raise SystemExit("CUDA GPU is required. Refusing to run a slow CPU fine-tune.")
     print(f"GPU: {torch.cuda.get_device_name(0)}")
