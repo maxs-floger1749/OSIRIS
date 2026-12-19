@@ -3,7 +3,7 @@ const RISK_ORDER: Record<string, number> = { capital_preservation:0, conservativ
 const HORIZON_ORDER: Record<string, number> = { under_1_year:0, '1_to_3_years':1, '3_to_7_years':2, over_7_years:3 };
 const RISKY_ASSETS: FinancialAssetClass[] = ['equities','equity_funds','real_estate','commodities','crypto_assets'];
 const HIGH_RISK_ASSETS: FinancialAssetClass[] = ['crypto_assets','commodities'];
-const MAX_AGE_DAYS: Record<FinancialObservation['metric'], number> = { price:2, volume:2, return:30, volatility:30, drawdown:30, yield:90, fee:365, valuation:90, inflation:120, rate:30 };
+const MAX_AGE_DAYS: Record<FinancialObservation['metric'], number> = { price:2, return:30, volatility:30, drawdown:30, yield:90, fee:365, valuation:90, inflation:120, rate:30 };
 export function validateFinancialObservation(observation: FinancialObservation, asOf: string): { valid: boolean; reasons: string[] } {
  const reasons: string[] = [];
  if (!Number.isFinite(observation.value)) reasons.push('Observation value must be finite.');
