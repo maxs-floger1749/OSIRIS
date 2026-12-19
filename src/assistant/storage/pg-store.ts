@@ -82,6 +82,14 @@ export class PostgresTaskStore implements TaskStore {
       [taskId],
     );
 
+    const approvalRes = await this.db.query<Record<string, any>>(
+      `SELECT * FROM approval_requests
+       WHERE task_id = $1 AND status = 'pending'
+       ORDER BY created_at DESC LIMIT 1`,
+      [taskId],
+    );
+    const pending = approvalRes.rows[0];
+
     return {
       taskId: row.task_id,
       projectId: row.project_id ?? undefined,
@@ -93,6 +101,19 @@ export class PostgresTaskStore implements TaskStore {
       status: row.status,
       budget: row.budget,
       grantedScopes: row.granted_scopes ?? [],
+      pendingApproval: pending ? {
+        approvalId: pending.approval_id,
+        taskId: pending.task_id,
+        stepId: pending.step_id,
+        riskLevel: pending.risk_level,
+        actionTitle: pending.action_title,
+        targetResource: pending.target_resource,
+        summary: pending.summary,
+        status: pending.status,
+        expiresAt: new Date(pending.expires_at).toISOString(),
+        decidedByDeviceId: pending.decided_by_device_id ?? undefined,
+        decidedAt: pending.decided_at ? new Date(pending.decided_at).toISOString() : undefined,
+      } : undefined,
       steps: stepsRes.rows.map((s) => ({
         stepId: s.step_id,
         order: s.step_order,
