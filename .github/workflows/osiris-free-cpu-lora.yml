@@ -1,0 +1,58 @@
+name: OSIRIS Free CPU LoRA Training
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_steps:
+        description: Bounded CPU training steps (5-100)
+        required: true
+        default: "20"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: osiris-free-cpu-lora
+  cancel-in-progress: false
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout reviewed source and dataset
+        uses: actions/checkout@v4
+      - name: Validate training budget
+        env:
+          MAX_STEPS: ${{ inputs.max_steps }}
+        run: |
+          if ! [[ "$MAX_STEPS" =~ ^[0-9]+$ ]] || [ "$MAX_STEPS" -lt 5 ] || [ "$MAX_STEPS" -gt 100 ]; then
+            echo "max_steps must be an integer from 5 to 100" >&2
+            exit 1
+          fi
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install CPU training dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install "transformers>=4.51,<5" "peft>=0.15" "datasets>=3" "accelerate>=1.6"
+      - name: Train Qwen 0.6B LoRA on CPU
+        env:
+          OSIRIS_BASE_MODEL: Qwen/Qwen3-0.6B
+        run: |
+          python tools/train_qwen_cpu_lora.py \
+            --dataset training/approved/train.jsonl \
+            --model "$OSIRIS_BASE_MODEL" \
+            --max-steps "${{ inputs.max_steps }}" \
+            --output training-output/qwen-cpu-lora
+      - name: Upload adapter and evaluation report
+        uses: actions/upload-artifact@v4
+        with:
+          name: osiris-qwen-cpu-lora-${{ github.run_number }}
+          path: training-output/qwen-cpu-lora/
+          if-no-files-found: error
+          retention-days: 3
