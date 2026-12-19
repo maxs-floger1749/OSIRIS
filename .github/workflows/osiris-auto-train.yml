@@ -1,69 +1,26 @@
-name: OSIRIS Autonomous Training
+name: OSIRIS Legacy Auto Trainer (Disabled)
+
+# Retired for safety: the previous workflow could call cloud AI providers
+# and commit .osiris_data back into this public repository.
+# Use osiris-autonomous-learning.yml for bounded, candidate-only collection.
 
 on:
-  schedule:
-    # Автоматическое обучение каждые 6 часов (UTC)
-    - cron: "0 */6 * * *"
   workflow_dispatch:
     inputs:
-      topics:
-        description: "Темы для обучения (необязательно)"
-        required: false
+      acknowledge:
+        description: "This legacy trainer is disabled; no training will run."
+        required: true
+        default: "disabled"
         type: string
 
 permissions:
-  contents: write
-
-concurrency:
-  group: osiris-auto-train
-  cancel-in-progress: false
+  contents: read
 
 jobs:
-  train:
+  retired:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-
-      - name: Run OSIRIS trainer
-        env:
-          JARVIS_API_BASE: ${{ secrets.JARVIS_API_BASE }}
-          JARVIS_API_KEY: ${{ secrets.JARVIS_API_KEY }}
-          JARVIS_MODEL: ${{ secrets.JARVIS_MODEL }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          TRAIN_TOPICS: ${{ inputs.topics }}
+      - name: Explain retirement
         run: |
-          if [ -f tools/master-trainer.mjs ]; then
-            node tools/master-trainer.mjs || echo "::warning::master-trainer finished with warning"
-          elif [ -f tools/auto-trainer.mjs ]; then
-            node tools/auto-trainer.mjs || echo "::warning::auto-trainer finished with warning"
-          else
-            echo "No trainer script found in tools/."
-          fi
-
-      - name: Verify updated scripts and data
-        run: |
-          for f in tools/*.mjs; do
-            [ -f "$f" ] && node --check "$f"
-          done
-
-      - name: Commit newly learned data back to GitHub
-        run: |
-          if [ -d .osiris_data ] && [ -n "$(git status --porcelain .osiris_data)" ]; then
-            git config user.name "osiris-bot[bot]"
-            git config user.email "osiris-bot@users.noreply.github.com"
-            git add .osiris_data
-            git commit -m "chore(osiris): autonomous training update [skip ci]"
-            git push origin HEAD:main
-          else
-            echo "Новых обучающих данных нет — коммит пропущен." >> "$GITHUB_STEP_SUMMARY"
-          fi
+          echo "Legacy cloud training is disabled. No provider API, local data checkout, or repository write will occur."
+          echo "Use the free candidate collection and reviewed CPU LoRA workflows instead."
