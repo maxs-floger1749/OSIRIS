@@ -3,6 +3,7 @@ import { createOsirisRuntime } from '../assistant/runtime/bootstrap';
 import { IntelligenceOrchestrator, type SyncPublisher, type TaskStore } from '../assistant/core/orchestrator';
 import { ToolRegistry } from '../assistant/core/tool-registry';
 import { LlmTaskPlanner } from '../assistant/core/llm-planner';
+import { OllamaTaskPlanner, RoutedTaskPlanner, type PlannerMode } from '../assistant/core/routed-task-planner';
 import type { ApprovalRequest, AssistantTask } from '../assistant/core/task-types';
 import type { SyncEvent, SyncEventInput } from '../assistant/sync/sync-types';
 import type { MemoryQuery, MemoryRecord } from '../assistant/memory/memory-contract';
@@ -146,13 +147,13 @@ export function getOsirisRuntime(): OsirisRuntimeHandle {
     },
   });
 
-  const planner = geminiApiKey
-    ? new LlmTaskPlanner(registry, { apiKey: geminiApiKey })
-    : {
-        async plan(task: AssistantTask) {
-          return [{ title: `Поиск в памяти: ${task.prompt.slice(0, 60)}`, toolName: 'memory.search', input: { text: task.prompt } }];
-        },
-      };
+  const configuredMode = process.env.OSIRIS_INTELLIGENCE_MODE;
+  const plannerMode: PlannerMode = configuredMode === 'api' || configuredMode === 'coop' || configuredMode === 'ollama'
+    ? configuredMode
+    : 'local';
+  const localPlanner = new OllamaTaskPlanner(registry);
+  const cloudPlanner = geminiApiKey ? new LlmTaskPlanner(registry, { apiKey: geminiApiKey }) : undefined;
+  const planner = new RoutedTaskPlanner(plannerMode, localPlanner, cloudPlanner);
 
   const orchestrator = new IntelligenceOrchestrator(taskStore, registry, planner, syncPublisher);
   globalThis.__osirisRuntime = {
