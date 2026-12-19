@@ -18,6 +18,27 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Cone-mode checkout includes root-level project files and only the
+          # listed directories. Deliberately omit .osiris_data so CI never
+          # transfers that tracked private-data directory to its runner.
+          sparse-checkout: |
+            .github
+            .osiris-code-doctor
+            .patch-backups
+            db
+            docs
+            engine
+            intel
+            nginx
+            public
+            reports
+            runs
+            scratch
+            src
+            tools
+            training
+          sparse-checkout-cone-mode: true
 
       - uses: actions/setup-node@v4
         with:
