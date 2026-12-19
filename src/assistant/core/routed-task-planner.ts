@@ -17,7 +17,7 @@ export class OllamaTaskPlanner implements TaskPlanner {
   ) {}
 
   async plan(task: AssistantTask): Promise<PlannedAction[]> {
-    const baseUrl = (this.config.baseUrl ?? process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434').replace(/\\/+$/, '');
+    const baseUrl = (this.config.baseUrl ?? process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434').replace(/\/+$/, '');
     const model = this.config.model ?? process.env.OLLAMA_MODEL ?? 'qwen2.5:3b';
     const tools = this.registry.list();
     const controller = new AbortController();
@@ -40,7 +40,7 @@ export class OllamaTaskPlanner implements TaskPlanner {
                 'Используй только инструменты из списка. Не выдумывай инструменты. Если задача не требует инструмента, верни [].',
                 'Не выполняй действия и не утверждай, что они выполнены. Только составь план.',
                 `Доступные инструменты: ${JSON.stringify(tools)}`,
-              ].join('\\n'),
+              ].join('\n'),
             },
             { role: 'user', content: `Задача: ${task.prompt}` },
           ],
