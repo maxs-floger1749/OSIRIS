@@ -16,11 +16,19 @@ on:
       - 'capacitor.config.ts'
       - '.github/workflows/android-apk.yml'
 
+permissions:
+  contents: read
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            src
+            public
+          sparse-checkout-cone-mode: true
 
       - uses: actions/setup-node@v4
         with:

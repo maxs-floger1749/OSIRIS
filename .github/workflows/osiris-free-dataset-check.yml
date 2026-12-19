@@ -17,12 +17,16 @@ concurrency:
 
 jobs:
   validate:
-    # Public repositories use standard GitHub-hosted runners without Actions compute charges.
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Checkout
+      - name: Checkout only approved dataset and validator
         uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            training/approved
+            tools
+          sparse-checkout-cone-mode: true
       - name: Validate approved training examples
         id: validate
         continue-on-error: true

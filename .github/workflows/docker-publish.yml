@@ -24,6 +24,12 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            src
+            public
+            tools
+          sparse-checkout-cone-mode: true
 
       # arm64 is built under emulation — needed for CasaOS on ARM SBCs.
       - uses: docker/setup-qemu-action@v3
