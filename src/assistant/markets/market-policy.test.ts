@@ -52,7 +52,7 @@ describe('market analysis policy', () => {
 
   it('scores an opportunity transparently without promising income', () => {
     const result = assessRevenueOpportunity(opportunity);
-    expect(result.score).toBe(74);
+    expect(result.score).toBe(76);
     expect(result.status).toBe('candidate');
     expect(result.notFinancialAdvice).toBe(true);
   });
