@@ -264,6 +264,7 @@ export function AssistView(p: AssistViewProps) {
   const { assist } = p;
   const [text, setText] = useState('');
   const [mode, setMode] = useState<Mode>('auto');
+  const [voiceLanguage, setVoiceLanguage] = useState<'auto' | 'ru' | 'en'>('auto');
   const input = useRef<HTMLTextAreaElement>(null);
   const end = useRef<HTMLDivElement>(null);
   const send = (t: string, m: Mode = mode) => {
@@ -271,7 +272,7 @@ export function AssistView(p: AssistViewProps) {
     p.onSend(t.trim(), m);
     setText('');
   };
-  const dictation = useDictation(heard => send(heard));
+  const dictation = useDictation(heard => send(heard), voiceLanguage);
 
   useEffect(() => { if (p.autoFocus) input.current?.focus(); }, [p.autoFocus]);
   const last = assist.entries[assist.entries.length - 1];
@@ -350,6 +351,14 @@ export function AssistView(p: AssistViewProps) {
               placeholder={dictation.listening ? 'Listening…' : mode === 'forecast' ? 'What should I forecast?' : 'Ask me anything, or tell me where to go'}
               aria-label="Message to OI" readOnly={dictation.listening}
               className="flex-1 resize-none bg-transparent outline-none text-[12.5px] leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-muted)] py-1 max-h-[110px]" />
+            {dictation.supported && (
+              <button type="button" onClick={() => setVoiceLanguage(v => v === 'auto' ? 'ru' : v === 'ru' ? 'en' : 'auto')} disabled={dictation.listening}
+                title={voiceLanguage === 'auto' ? 'Speech language: automatic from browser locale' : voiceLanguage === 'ru' ? 'Speech language: Russian' : 'Speech language: British English'}
+                aria-label={`Speech language: ${voiceLanguage}`}
+                className="h-7 px-2 rounded-lg text-[10px] font-semibold text-[var(--text-secondary)] hover:text-[var(--cyan-primary)] hover:bg-[rgba(var(--cyan-rgb),0.08)] disabled:opacity-40">
+                {voiceLanguage === 'auto' ? 'AUTO' : voiceLanguage.toUpperCase()}
+              </button>
+            )}
             {dictation.supported && (
               <button onClick={() => (dictation.listening ? dictation.stop() : dictation.start())} disabled={assist.busy} aria-pressed={dictation.listening}
                 title={dictation.listening ? 'Stop listening' : 'Talk to OI'} aria-label={dictation.listening ? 'Stop listening' : 'Talk to OI'}

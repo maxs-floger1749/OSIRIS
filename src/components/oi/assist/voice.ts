@@ -24,6 +24,14 @@ interface Recognition {
   abort(): void;
 }
 type RecognitionCtor = new () => Recognition;
+export type DictationLanguage = 'auto' | 'ru' | 'en';
+
+/** Resolve a speech-recognition locale without guessing based on the transcript. */
+export function dictationLocale(preference: DictationLanguage, browserLanguage = ''): 'ru-RU' | 'en-GB' {
+  if (preference === 'ru') return 'ru-RU';
+  if (preference === 'en') return 'en-GB';
+  return browserLanguage.toLowerCase().startsWith('en') ? 'en-GB' : 'ru-RU';
+}
 
 function recognitionCtor(): RecognitionCtor | null {
   if (typeof window === 'undefined') return null;
@@ -32,7 +40,7 @@ function recognitionCtor(): RecognitionCtor | null {
 }
 
 /** Speech to text: what is being heard as it is heard, and the final words once the speaker stops. */
-export function useDictation(onFinal: (text: string) => void) {
+export function useDictation(onFinal: (text: string) => void, language: DictationLanguage = 'auto') {
   const [supported] = useState(() => recognitionCtor() !== null);
   const [listening, setListening] = useState(false);
   const [heard, setHeard] = useState('');
@@ -47,7 +55,7 @@ export function useDictation(onFinal: (text: string) => void) {
     const Ctor = recognitionCtor();
     if (!Ctor || rec.current) return;
     const r = new Ctor();
-    r.lang = navigator.language || 'en-US';
+    r.lang = dictationLocale(language, navigator.language || '');
     r.interimResults = true;
     r.continuous = false;
     finalRef.current = '';
@@ -73,19 +81,41 @@ export function useDictation(onFinal: (text: string) => void) {
     rec.current = r;
     setListening(true);
     r.start();
-  }, []);
+  }, [language]);
 
   const stop = useCallback(() => { rec.current?.stop(); }, []);
 
   return { supported, listening, heard, error, start, stop };
 }
 
-/** Reads a reply aloud, bullets and all, cutting off whatever was being read before. */
+/** Pick a natural voice for the language of the reply, preferring a British English voice. */
+function preferredVoice(language: 'ru-RU' | 'en-GB'): SpeechSynthesisVoice | null {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
+  const voices = window.speechSynthesis.getVoices();
+  const exact = voices.find(v => v.lang.toLowerCase() === language.toLowerCase());
+  if (exact) return exact;
+  if (language === 'en-GB') {
+    return voices.find(v => /^en-gb\b/i.test(v.lang))
+      ?? voices.find(v => /^en-.*(british|uk)/i.test(v.name))
+      ?? voices.find(v => /^en-/i.test(v.lang))
+      ?? null;
+  }
+  return voices.find(v => /^ru-/i.test(v.lang)) ?? null;
+}
+
+/** Reads a reply aloud in Russian or British English, cutting off the previous utterance. */
 export function speak(text: string) {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+  const clean = text.replace(/^- /gm, '').replace(/\s+/g, ' ').trim();
+  if (!clean) return;
   window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text.replace(/^- /gm, '').replace(/\s+/g, ' ').trim());
-  u.rate = 1.03;
+  const language: 'ru-RU' | 'en-GB' = /[А-Яа-яЁё]/.test(clean) ? 'ru-RU' : 'en-GB';
+  const u = new SpeechSynthesisUtterance(clean);
+  u.lang = language;
+  const voice = preferredVoice(language);
+  if (voice) u.voice = voice;
+  u.rate = 0.96;
+  u.pitch = 1;
   window.speechSynthesis.speak(u);
 }
 
