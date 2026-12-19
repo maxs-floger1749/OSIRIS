@@ -1,0 +1,11 @@
+export type WorkshopEquipmentKind = 'soldering_station' | 'reflow_oven' | '3d_printer' | 'cnc_machine' | 'laser_cutter' | 'test_bench' | 'robotic_cell' | 'inspection_camera';
+export type WorkshopAction = 'discover' | 'inspect' | 'read_telemetry' | 'prepare_job' | 'start_job' | 'pause_job' | 'stop_job' | 'emergency_stop' | 'reset_fault' | 'calibrate';
+export type WorkshopTransport = 'usb' | 'serial' | 'ethernet' | 'wifi' | 'mqtt' | 'vendor_api';
+export type WorkshopHazard = 'heat' | 'motion' | 'laser' | 'mains_voltage' | 'fumes' | 'pinch_point' | 'dust' | 'chemical';
+export interface WorkshopEquipment { id: string; kind: WorkshopEquipmentKind; manufacturer: string; model: string; firmwareVersion?: string; transports: WorkshopTransport[]; capabilities: WorkshopAction[]; hazards: WorkshopHazard[]; safetyInterlocksPresent: boolean; emergencyStopPresent: boolean; manualOverridePresent: boolean; lastInspectionAt?: string; }
+export interface WorkshopJobArtifact { id: string; projectId: string; revision: string; sha256: string; verified: boolean; format: string; }
+export interface WorkshopJob { id: string; equipmentId: string; artifact: WorkshopJobArtifact; operation: string; estimatedMinutes: number; materialProfile: string; operatorId: string; status: 'draft' | 'ready' | 'running' | 'paused' | 'stopped' | 'completed' | 'failed'; }
+export interface WorkshopApproval { id: string; jobId: string; approverId: string; scope: WorkshopAction; grantedAt: string; expiresAt: string; }
+export interface WorkshopSafetyState { interlocksHealthy: boolean; emergencyStopHealthy: boolean; manualOverrideHealthy: boolean; operatorPresent: boolean; workAreaClear: boolean; ventilationVerified: boolean; protectiveEquipmentVerified: boolean; inspectionCurrent: boolean; }
+export interface WorkshopCommandContext { equipment: WorkshopEquipment; job: WorkshopJob; action: WorkshopAction; safety: WorkshopSafetyState; approvals: WorkshopApproval[]; now: string; }
+export interface WorkshopAdapter { readonly id: string; supports(equipment: WorkshopEquipment): boolean; execute(action: WorkshopAction, job: WorkshopJob): Promise<{ accepted: boolean; operationId?: string; reason?: string }>; readTelemetry(equipmentId: string): Promise<Record<string, number | string | boolean>>; }
