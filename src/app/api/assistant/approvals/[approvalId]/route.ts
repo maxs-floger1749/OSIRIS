@@ -1,10 +1,17 @@
 import { NextResponse } from 'next/server';
 import { getOsirisRuntime } from '../../../../../lib/assistant-runtime';
+import { isAssistantApiAuthorized } from '../../../../../lib/assistant-api-auth';
+
+const OWNER_DEVICE_ID = 'authenticated-owner-client';
 
 export async function POST(
   req: Request,
   context: { params: Promise<{ approvalId: string }> },
 ) {
+  if (!isAssistantApiAuthorized(req)) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
   const { approvalId } = await context.params;
   let body: Record<string, unknown>;
   try {
@@ -14,14 +21,13 @@ export async function POST(
   }
 
   const decision = body.decision;
-  const deviceId = typeof body.deviceId === 'string' ? body.deviceId.trim() : '';
-  if ((decision !== 'approved' && decision !== 'rejected') || !deviceId) {
-    return NextResponse.json({ error: 'Invalid decision or deviceId' }, { status: 400 });
+  if (decision !== 'approved' && decision !== 'rejected') {
+    return NextResponse.json({ error: 'Invalid decision' }, { status: 400 });
   }
 
   try {
     const rt = getOsirisRuntime();
-    const task = await rt.orchestrator.resolveApproval(approvalId, decision, deviceId);
+    const task = await rt.orchestrator.resolveApproval(approvalId, decision, OWNER_DEVICE_ID);
     return NextResponse.json({ task });
   } catch (err) {
     return NextResponse.json(
