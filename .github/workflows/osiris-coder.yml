@@ -1,100 +1,27 @@
-name: OSIRIS Background Coder & QA
+name: OSIRIS Legacy Background Coder (Disabled)
+
+# Retired from GitHub-hosted automation because the previous implementation
+# depended on external paid AI API credentials and could push model-generated
+# edits to a branch. Keep repository changes reviewable and provider-free.
 
 on:
   workflow_dispatch:
     inputs:
-      task:
-        description: "Задача для OSIRIS (что написать или исправить)"
+      acknowledge:
+        description: "Legacy cloud coder is disabled; no code will be generated."
         required: true
+        default: "disabled"
         type: string
-      target_branch:
-        description: "Ветка для изменений (не main)"
-        required: false
-        default: "osiris/auto-work"
-        type: string
-      run_build:
-        description: "Запускать проверку TypeScript / Next.js"
-        required: false
-        default: true
-        type: boolean
-  schedule:
-    # Фоновая проверка качества раз в сутки (03:00 UTC)
-    - cron: "0 3 * * *"
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 jobs:
-  code-and-verify:
+  retired:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-
-      - name: Install dependencies (if needed for checks)
-        if: ${{ inputs.run_build != false }}
-        run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
-
-      - name: Baseline syntax check (tools/*.mjs)
+      - name: Explain retirement
         run: |
-          for f in tools/*.mjs; do
-            [ -f "$f" ] && node --check "$f" && echo "OK $f"
-          done
-
-      - name: Run OSIRIS AI Coder (manual task)
-        if: ${{ github.event_name == 'workflow_dispatch' }}
-        env:
-          TASK: ${{ inputs.task }}
-          JARVIS_API_BASE: ${{ secrets.JARVIS_API_BASE }}
-          JARVIS_API_KEY: ${{ secrets.JARVIS_API_KEY }}
-          JARVIS_MODEL: ${{ secrets.JARVIS_MODEL }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-        run: node tools/github-coder.mjs
-
-      - name: Post-edit verification (tools + TypeScript)
-        run: |
-          for f in tools/*.mjs; do
-            [ -f "$f" ] && node --check "$f" && echo "OK $f"
-          done
-          if [ "${{ inputs.run_build }}" != "false" ]; then
-            npx tsc --noEmit || echo "::warning::TypeScript check reported issues (see log)"
-          fi
-
-      - name: Commit to separate branch and open Pull Request
-        if: ${{ github.event_name == 'workflow_dispatch' }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TARGET_BRANCH: ${{ inputs.target_branch || 'osiris/auto-work' }}
-          TASK: ${{ inputs.task }}
-        run: |
-          if [ -z "$(git status --porcelain)" ]; then
-            echo "Нет изменений файлов — PR не требуется." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-
-          SAFE_BRANCH="$TARGET_BRANCH"
-          if [ "$SAFE_BRANCH" = "main" ] || [ "$SAFE_BRANCH" = "master" ]; then
-            SAFE_BRANCH="osiris/auto-work"
-          fi
-
-          git config user.name "osiris-bot[bot]"
-          git config user.email "osiris-bot@users.noreply.github.com"
-          git checkout -B "$SAFE_BRANCH"
-          git add -A
-          git commit -m "osiris: ${TASK:0:70}"
-          git push -u origin "$SAFE_BRANCH" --force-with-lease
-
-          gh pr create --base main --head "$SAFE_BRANCH" \
-            --title "OSIRIS: ${TASK:0:70}" \
-            --body "Автоматические правки от фонового агента OSIRIS.\n\n**Задача:** ${TASK}\n\nПроверь diff и CI перед слиянием в \`main\`." \
-            || echo "PR уже существует для ветки $SAFE_BRANCH — изменения обновлены."
+          echo "Legacy cloud AI coding is disabled to preserve the free-only policy."
+          echo "No API credentials are read, no repository checkout occurs, and no files or branches are changed."
+          echo "Use reviewed pull requests and the repository CI workflow."
